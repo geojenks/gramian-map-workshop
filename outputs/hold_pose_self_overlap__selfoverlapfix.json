@@ -146,9 +146,9 @@
    ]
   },
   {
-   "hand": "george_clip",
-   "result": "outputs/follow_george_clip__hold_george_clip__self__selfoverlapfix__fixed.json",
-   "leader": "data/leaders/hold_george_clip__self__selfoverlapfix.json",
+   "hand": "human1_clip",
+   "result": "outputs/follow_human1_clip__hold_human1_clip__self__selfoverlapfix__fixed.json",
+   "leader": "data/leaders/hold_human1_clip__self__selfoverlapfix.json",
    "leader_commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
    "radius_m": 0.03,
    "verdicts": [
@@ -571,9 +571,9 @@
    ]
   },
   {
-   "hand": "george_kp",
-   "result": "outputs/follow_george_kp__hold_george_kp__self__selfoverlapfix__fixed.json",
-   "leader": "data/leaders/hold_george_kp__self__selfoverlapfix.json",
+   "hand": "human1_kp",
+   "result": "outputs/follow_human1_kp__hold_human1_kp__self__selfoverlapfix__fixed.json",
+   "leader": "data/leaders/hold_human1_kp__self__selfoverlapfix.json",
    "leader_commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
    "radius_m": 0.03,
    "verdicts": [
@@ -944,9 +944,9 @@
    ]
   },
   {
-   "hand": "george_kp_wide",
-   "result": "outputs/follow_george_kp_wide__hold_george_kp_wide__self__selfoverlapfix__fixed.json",
-   "leader": "data/leaders/hold_george_kp_wide__self__selfoverlapfix.json",
+   "hand": "human1_kp_wide",
+   "result": "outputs/follow_human1_kp_wide__hold_human1_kp_wide__self__selfoverlapfix__fixed.json",
+   "leader": "data/leaders/hold_human1_kp_wide__self__selfoverlapfix.json",
    "leader_commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
    "radius_m": 0.03,
    "verdicts": [
@@ -1460,9 +1460,9 @@
    ]
   },
   {
-   "hand": "george_measured",
-   "result": "outputs/follow_george_measured__hold_george_measured__self__selfoverlapfix__fixed.json",
-   "leader": "data/leaders/hold_george_measured__self__selfoverlapfix.json",
+   "hand": "human1_measured",
+   "result": "outputs/follow_human1_measured__hold_human1_measured__self__selfoverlapfix__fixed.json",
+   "leader": "data/leaders/hold_human1_measured__self__selfoverlapfix.json",
    "leader_commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
    "radius_m": 0.03,
    "verdicts": [
@@ -1855,9 +1855,9 @@
    ]
   },
   {
-   "hand": "george_measured_thumb",
-   "result": "outputs/follow_george_measured_thumb__hold_george_measured_thumb__self__selfoverlapfix__fixed.json",
-   "leader": "data/leaders/hold_george_measured_thumb__self__selfoverlapfix.json",
+   "hand": "human1_measured_thumb",
+   "result": "outputs/follow_human1_measured_thumb__hold_human1_measured_thumb__self__selfoverlapfix__fixed.json",
+   "leader": "data/leaders/hold_human1_measured_thumb__self__selfoverlapfix.json",
    "leader_commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
    "radius_m": 0.03,
    "verdicts": [
@@ -6058,9 +6058,9 @@
    }
   },
   {
-   "hand": "george_clip",
-   "leader_before": "data/leaders/hold_george_clip__self.json",
-   "leader_after": "data/leaders/hold_george_clip__self__selfoverlapfix.json",
+   "hand": "human1_clip",
+   "leader_before": "data/leaders/hold_human1_clip__self.json",
+   "leader_after": "data/leaders/hold_human1_clip__self__selfoverlapfix.json",
    "before": {
     "verdicts": "green",
     "generator_finger_finger_mm": 1.4304846968511002,
@@ -6077,9 +6077,9 @@
    }
   },
   {
-   "hand": "george_kp",
-   "leader_before": "data/leaders/hold_george_kp__self.json",
-   "leader_after": "data/leaders/hold_george_kp__self__selfoverlapfix.json",
+   "hand": "human1_kp",
+   "leader_before": "data/leaders/hold_human1_kp__self.json",
+   "leader_after": "data/leaders/hold_human1_kp__self__selfoverlapfix.json",
    "before": {
     "verdicts": "green",
     "generator_finger_finger_mm": 1.4104837619945896,
@@ -6096,9 +6096,9 @@
    }
   },
   {
-   "hand": "george_kp_wide",
-   "leader_before": "data/leaders/hold_george_kp_wide__self.json",
-   "leader_after": "data/leaders/hold_george_kp_wide__self__selfoverlapfix.json",
+   "hand": "human1_kp_wide",
+   "leader_before": "data/leaders/hold_human1_kp_wide__self.json",
+   "leader_after": "data/leaders/hold_human1_kp_wide__self__selfoverlapfix.json",
    "before": {
     "verdicts": "green",
     "generator_finger_finger_mm": 4.275414393246229,
@@ -6115,9 +6115,9 @@
    }
   },
   {
-   "hand": "george_measured",
-   "leader_before": "data/leaders/hold_george_measured__self.json",
-   "leader_after": "data/leaders/hold_george_measured__self__selfoverlapfix.json",
+   "hand": "human1_measured",
+   "leader_before": "data/leaders/hold_human1_measured__self.json",
+   "leader_after": "data/leaders/hold_human1_measured__self__selfoverlapfix.json",
    "before": {
     "verdicts": "green",
     "generator_finger_finger_mm": 1.2406376344506267,
@@ -6134,9 +6134,9 @@
    }
   },
   {
-   "hand": "george_measured_thumb",
-   "leader_before": "data/leaders/hold_george_measured_thumb__self.json",
-   "leader_after": "data/leaders/hold_george_measured_thumb__self__selfoverlapfix.json",
+   "hand": "human1_measured_thumb",
+   "leader_before": "data/leaders/hold_human1_measured_thumb__self.json",
+   "leader_after": "data/leaders/hold_human1_measured_thumb__self__selfoverlapfix.json",
    "before": {
     "verdicts": "green",
     "generator_finger_finger_mm": 1.2406376344506267,

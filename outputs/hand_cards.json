@@ -207,7 +207,7 @@
  {
   "key": "l20",
   "name": "Linker L20",
-  "model": "external/wave_manip_models/linker_l20_right/l20_right.xml",
+  "model": "external/sim_project_models/linker_l20_right/l20_right.xml",
   "n_joints": 21,
   "n_actuators": 0,
   "shared_joints": [],

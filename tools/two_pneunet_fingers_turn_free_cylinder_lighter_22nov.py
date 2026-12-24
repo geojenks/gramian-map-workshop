@@ -82,7 +82,7 @@ class Aim:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--tag", default="")
     args = ap.parse_args()

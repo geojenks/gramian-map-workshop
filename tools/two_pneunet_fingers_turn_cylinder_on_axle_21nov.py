@@ -322,7 +322,7 @@ def measures(L, plans, r, rec_turn, grids, carry, R, half):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--tag", default="")
     ap.add_argument("--tips-held-back", action="store_true",
@@ -332,7 +332,7 @@ def main():
     HELD_BACK = args.tips_held_back
     out = OUT + (("_" + args.tag) if args.tag else "")
     os.makedirs(out, exist_ok=False)
-    W = HM.setup(args.wave_manip, args.gramian_map)
+    W = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, tab, sh, idx, s0, s1 = W["L"], W["R"], W["half"], W["tab"], W["sh"], W["idx"], W["s0"], W["s1"]
     t = L["t"]
     t0, t1 = float(t[idx[0]]), float(t[idx[-1]])

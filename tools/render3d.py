@@ -238,7 +238,7 @@ def main():
     leader.phi = np.radians(src.get("respace_deg") or np.zeros(leader.n))
     Rw = np.array(src["placement"]["rotation_matrix"])
     t = np.array(src["placement"]["translation_m"])
-    sim = "Wave_manip unified_v6" in str(L.get("kind", ""))
+    sim = "sim_project unified_v6" in str(L.get("kind", ""))
     names = L.get("stations") or [f"station {i}" for i in range(leader.n)]
     for fs in frames:
         lf = L["frames"][fs["k"]]

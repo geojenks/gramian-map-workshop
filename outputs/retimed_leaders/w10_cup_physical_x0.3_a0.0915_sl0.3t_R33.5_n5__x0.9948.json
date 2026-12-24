@@ -2,9 +2,9 @@
  "schema": "gramian-workshop/leader@1",
  "id": "w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__x0.9948",
  "name": "W10 physical cup: helpers OFF, ring 52 deg below equator, duty 0.7 -- held (zdrop 0.02 mm, err 0.01 mm, 438.0 deg/s) -- slowed x0.3, retimed to 0.9948 x the recorded speed",
- "kind": "authored wave (Wave_manip unified_v6 preset)",
+ "kind": "authored wave (sim_project unified_v6 preset)",
  "source": {
-  "repo": "geojenks/Wave_manip",
+  "repo": "sim_project (private)",
   "commit": "e2bc6ebcf8956a9c5b5c6547dac2f693b02d4201",
   "preset": "unified_v6/examples/presets/w10_cup_physical.json",
   "preset_sha256": "35447a4a9408543e106ae933695ae80a4464fda70c18e0243639816d0ec50fd6",
@@ -30608,7 +30608,7 @@
  "caveat": "SIMULATION ONLY -- comparative, not predictive",
  "retimed_from": {
   "path": "data/leaders/w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5.json",
-  "sha256": "92d8cf206407331cb620a9b629f0e0fe9a92c05c274e93b526380976369737c9",
+  "sha256": "ab76096f57ae6fe663ac904add087f6daae7ccfcef8402f286cf74767fd5a39d",
   "speed": 0.9947509765625,
   "hand": "l20",
   "setting": "rate1",

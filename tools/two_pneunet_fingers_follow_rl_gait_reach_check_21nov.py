@@ -68,7 +68,8 @@ fingers (the table holds the tip only); the tilt of the tip; forces; speed.
 
 Run from the repository root:
     python tools/two_pneunet_fingers_follow_rl_gait_reach_check_21nov.py \
-        --wave-manip <path to Wave_manip> --gramian-map <path to gramian_map>
+        --sim-project <path to sim_project> --gramian-map <path to gramian_map>
+(sim_project is our own simulation code, which is not public.)
 Writes outputs/two_pneunet_fingers_follow_rl_gait_reach_check_21nov/.
 """
 import argparse
@@ -427,12 +428,12 @@ def passes_touching(m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--no-control", action="store_true")
     args = ap.parse_args()
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(args.wave_manip, sub))
+        sys.path.insert(0, os.path.join(args.sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     os.makedirs(OUT, exist_ok=True)
     L = A.load_recording()

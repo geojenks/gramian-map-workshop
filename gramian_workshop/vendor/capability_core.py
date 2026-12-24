@@ -1,7 +1,7 @@
 """VENDORED VERBATIM -- do not edit by hand; regenerate with
 tools/vendor_w20.py.
 
-Source: geojenks/Wave_manip a3h_sandbox/w20_capability.py
+Source: sim_project (private) a3h_sandbox/w20_capability.py
 Source commit (last to touch the file): 217746b6812c9bd14409a7bb6dfea1ec3eeabf01
 Source sha256: 3d8c9f047b5c87058fa853293c7ddbffae578f773454f39967c8d832e3fa0875
 

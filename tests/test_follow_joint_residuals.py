@@ -138,7 +138,7 @@ class StoredHolds(unittest.TestCase):
     """Stored self-hold results (the leaders with the self-overlap fix,
     made with the end stops credited) of hands whose models are in the
     repository, re-scored with their stored placements."""
-    HANDS = ("george_clip", "wall_x3_ring")
+    HANDS = ("human1_clip", "wall_x3_ring")
     _kept = {}
 
     @classmethod

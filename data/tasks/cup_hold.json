@@ -14,7 +14,7 @@
  "torque_scale_L_m": 0.0329,
  "contact_ring": {
   "altitude_deg": -43.627802576553236,
-  "note": "fingertips in one stationary ring below the centre (George, 6 Oct)"
+  "note": "fingertips in one stationary ring below the centre (ours, 6 Oct)"
  },
  "source": {
   "registration": "experiment_log/2026-10-04_hand_capability_readout_design.md section 15",

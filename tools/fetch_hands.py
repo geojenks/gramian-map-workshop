@@ -1,6 +1,6 @@
 """Fetch the rigid-hand models into external/ (not committed).
 
-    python tools/fetch_hands.py [--wave-manip ../wave_manip]
+    python tools/fetch_hands.py [--sim-project ../sim_project]
 
 - MuJoCo Menagerie (public, Apache-2.0 repository; each model keeps its own
   licence): a sparse, shallow clone of just the hands used here, at the
@@ -9,9 +9,9 @@
   pinned commit, built into a MuJoCo model with its <mimic> couplings kept
   (older MuJoCo's URDF import drops them). This is hand `l20_public`; it is not the
   lab's L20 (`l20`), whose vendor files differ (see docs/INSTALL_PLAN.md).
-- The lab's Linker L20 model lives in Wave_manip (built there from the vendor
-  files that came with the hand); it is copied from a local Wave_manip
-  checkout if one is given.
+- The lab's Linker L20 model lives in sim_project, our own simulation code,
+  which is not public (built there from the vendor files that came with the
+  hand); it is copied from a local sim_project checkout if one is given.
 """
 import argparse
 import os
@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(ROOT, "external")
 MENAGERIE = "https://github.com/google-deepmind/mujoco_menagerie"
-MENAGERIE_COMMIT = "b846dd12bc459d776cccb3dee0b1d02acbf7a9c7"   # Wave_manip's sim, 20 May 2026
+MENAGERIE_COMMIT = "b846dd12bc459d776cccb3dee0b1d02acbf7a9c7"   # sim_project's sim, 20 May 2026
 DIRS = ["wonik_allegro", "shadow_hand", "leap_hand", "shadow_dexee"]
 LINKER = "https://github.com/linker-bot/linkerhand-urdf"
 LINKER_COMMIT = "49f26021b0a91ff5c33150df22970c07bb548672"
@@ -116,8 +116,8 @@ def build_l20_public(src, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", default=None,
-                    help="local Wave_manip checkout (for the lab's L20 model)")
+    ap.add_argument("--sim-project", default=None,
+                    help="local checkout of sim_project, our own simulation code, not public (for the lab's L20 model)")
     a = ap.parse_args()
     os.makedirs(EXT, exist_ok=True)
     sparse_clone(MENAGERIE, MENAGERIE_COMMIT, DIRS, os.path.join(EXT, "mujoco_menagerie"))
@@ -130,16 +130,16 @@ def main():
     else:
         build_l20_public(os.path.join(linker, *LINKER_DIR.split("/")),
                          os.path.join(EXT, "linker_l20_public"))
-    if a.wave_manip:
-        src = os.path.join(a.wave_manip, "experiment_log", "models",
+    if a.sim_project:
+        src = os.path.join(a.sim_project, "experiment_log", "models",
                            "linker_l20_right")
-        out = os.path.join(EXT, "wave_manip_models", "linker_l20_right")
+        out = os.path.join(EXT, "sim_project_models", "linker_l20_right")
         if os.path.exists(out):
             shutil.rmtree(out)
         shutil.copytree(src, out)
         print(f"copied {src} -> {out}")
     else:
-        print("no --wave-manip given: the lab's L20 (l20) is unavailable; "
+        print("no --sim-project given: the lab's L20 (l20) is unavailable; "
               "l20_public is Linker's published model")
 
 

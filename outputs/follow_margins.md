@@ -10,11 +10,11 @@ Each hand's figure is the smallest over the frames checked, and, where some fram
 | Hand | Leader | Result | Verdicts | Scale margin | Disturbance margin |
 |---|---|---|---|---|---|
 | allegro | `hold_allegro__self__selfoverlapfix` | `follow_allegro__hold_allegro__self__selfoverlapfix__margins.json` | green 2/2 | 189, at frame 0 | 52.9 (-ty), at frame 0 |
-| george_clip | `hold_george_clip__self__selfoverlapfix` | `follow_george_clip__hold_george_clip__self__selfoverlapfix__margins.json` | green 2/2 | 396, at frame 0 | 38.5 (-tx), at frame 0 |
-| george_kp | `hold_george_kp__self__selfoverlapfix` | `follow_george_kp__hold_george_kp__self__selfoverlapfix__margins.json` | green 2/2 | 832, at frame 0 | 29.1 (-tx), at frame 0 |
-| george_kp_wide | `hold_george_kp_wide__self__selfoverlapfix` | `follow_george_kp_wide__hold_george_kp_wide__self__selfoverlapfix__margins.json` | green 2/2 | 452, at frame 0 | 56.1 (+tz), at frame 0 |
-| george_measured | `hold_george_measured__self__selfoverlapfix` | `follow_george_measured__hold_george_measured__self__selfoverlapfix__margins.json` | green 2/2 | 464, at frame 0 | 33.8 (+fy), at frame 0 |
-| george_measured_thumb | `hold_george_measured_thumb__self__selfoverlapfix` | `follow_george_measured_thumb__hold_george_measured_thumb__self__selfoverlapfix__margins.json` | amber 2/2 | at least 1024, at frame 0 | 77.5 (+fy), at frame 0 |
+| human1_clip | `hold_human1_clip__self__selfoverlapfix` | `follow_human1_clip__hold_human1_clip__self__selfoverlapfix__margins.json` | green 2/2 | 396, at frame 0 | 38.5 (-tx), at frame 0 |
+| human1_kp | `hold_human1_kp__self__selfoverlapfix` | `follow_human1_kp__hold_human1_kp__self__selfoverlapfix__margins.json` | green 2/2 | 832, at frame 0 | 29.1 (-tx), at frame 0 |
+| human1_kp_wide | `hold_human1_kp_wide__self__selfoverlapfix` | `follow_human1_kp_wide__hold_human1_kp_wide__self__selfoverlapfix__margins.json` | green 2/2 | 452, at frame 0 | 56.1 (+tz), at frame 0 |
+| human1_measured | `hold_human1_measured__self__selfoverlapfix` | `follow_human1_measured__hold_human1_measured__self__selfoverlapfix__margins.json` | green 2/2 | 464, at frame 0 | 33.8 (+fy), at frame 0 |
+| human1_measured_thumb | `hold_human1_measured_thumb__self__selfoverlapfix` | `follow_human1_measured_thumb__hold_human1_measured_thumb__self__selfoverlapfix__margins.json` | amber 2/2 | at least 1024, at frame 0 | 77.5 (+fy), at frame 0 |
 | human_vc | `hold_human_vc__self__selfoverlapfix` | `follow_human_vc__hold_human_vc__self__selfoverlapfix__margins.json` | green 2/2 | 328, at frame 0 | 22.2 (-tx), at frame 0 |
 | human_vc_arch | `hold_human_vc_arch__self__selfoverlapfix` | `follow_human_vc_arch__hold_human_vc_arch__self__selfoverlapfix__margins.json` | green 2/2 | 432, at frame 0 | 12.4 (-ty), at frame 0 |
 | human_vc_arch_prop | `hold_human_vc_arch_prop__self__selfoverlapfix` | `follow_human_vc_arch_prop__hold_human_vc_arch_prop__self__selfoverlapfix__margins.json` | green 2/2 | 820, at frame 0 | 25.2 (-fz), at frame 0 |

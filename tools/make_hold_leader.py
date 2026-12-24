@@ -79,7 +79,7 @@ from hold_pose_self_overlap import owners, pairs_at, net_of_rest         # noqa:
 
 G = 9.81
 SCHEMA = "gramian-workshop/leader@1"
-RADIUS_M = 0.030         # default ball: about the wave-manipulation cup task's (33.5 mm)
+RADIUS_M = 0.030         # default ball: about the authored cup task's (33.5 mm)
 PALM_WEIGHT = 3.0        # metres of score per metre of overlap (palm or other links in the
                          # ball, the hand in itself)
 GN_ITERS = 50

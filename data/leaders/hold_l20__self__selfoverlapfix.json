@@ -7,7 +7,7 @@
   "script": "tools/make_hold_leader.py",
   "commit": "1894096df8a513e3def4c25e5cfa7e217cfbd3e3",
   "hand": "l20",
-  "model": "external/wave_manip_models/linker_l20_right/l20_right.xml",
+  "model": "external/sim_project_models/linker_l20_right/l20_right.xml",
   "curl_fraction": {
    "thumb": 0.55,
    "index": 0.5,

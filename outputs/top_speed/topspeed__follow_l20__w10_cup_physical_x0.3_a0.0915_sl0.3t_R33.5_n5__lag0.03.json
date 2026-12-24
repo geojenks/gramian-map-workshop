@@ -2,7 +2,7 @@
  "result": "outputs/follow_l20__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5.json",
  "hand": "l20",
  "leader": "w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5",
- "leader_sha256": "92d8cf206407331cb620a9b629f0e0fe9a92c05c274e93b526380976369737c9",
+ "leader_sha256": "ab76096f57ae6fe663ac904add087f6daae7ccfcef8402f286cf74767fd5a39d",
  "setting": "lag0.03",
  "rate_limit_per_s": null,
  "lag_s": 0.03,

@@ -1,5 +1,6 @@
 """Gates V0-V5 as tests (python -m unittest). V0 and V5's export check need
-a Wave_manip checkout: set WAVE_MANIP=/path/to/wave_manip, else skipped."""
+a checkout of sim_project, our own simulation code, which is not public: set
+SIM_PROJECT=/path/to/sim_project, else skipped."""
 import json
 import os
 import sys
@@ -15,11 +16,11 @@ from gramian_workshop.readout import soft_hold  # noqa: E402
 from gramian_workshop.task import load_task  # noqa: E402
 from gramian_workshop.turn import schedule  # noqa: E402
 
-WM = os.environ.get("WAVE_MANIP")
+WM = os.environ.get("SIM_PROJECT")
 
 
 class Gates(unittest.TestCase):
-    @unittest.skipUnless(WM, "set WAVE_MANIP to compare against the source")
+    @unittest.skipUnless(WM, "set SIM_PROJECT to compare against the source")
     def test_v0_vendored_identical(self):
         self.assertTrue(gates.v0(os.path.abspath(WM))["pass"])
 

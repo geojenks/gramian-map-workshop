@@ -124,7 +124,8 @@ class Views(unittest.TestCase):
         for _, text, _ in self.views:
             own = text.split("<script>")[0] + text.split("<script>")[-1]   # the libraries are not our words
             self.assertNotIn("Users", own)
-            self.assertNotIn("george", own.lower())
+            self.assertNotIn("human1", own.lower())             # the hands measured from one person: their keys
+            self.assertNotRegex(own.lower(), "person('|&#x27;)s right hand")   # and their names
             for word in ("dynamic", "first of its kind"):
                 self.assertNotIn(word, own.lower())
             self.assertNotIn("<script src", text)
@@ -231,7 +232,8 @@ class TaskViews(unittest.TestCase):
         for _, text, _ in self.views:
             own = text.split("<script>")[0] + text.split("<script>")[-1]   # the libraries are not our words
             self.assertNotIn("Users", own)
-            self.assertNotIn("george", own.lower())
+            self.assertNotIn("human1", own.lower())             # the hands measured from one person: their keys
+            self.assertNotRegex(own.lower(), "person('|&#x27;)s right hand")   # and their names
             for word in ("dynamic", "first of its kind"):
                 self.assertNotIn(word, own.lower())
             self.assertNotIn("<script src", text)

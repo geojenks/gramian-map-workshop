@@ -15,7 +15,7 @@ Fixed here before the first run, not tuned afterwards:
 Writes one new folder per friction:
   outputs/two_pneunet_fingers_turn_free_cylinder_lighter_22nov_friction_<value>/
 
-Usage: python <this> --wave-manip <path> --gramian-map <path>
+Usage: python <this> --sim-project <path> --gramian-map <path>
 """
 import os
 import sys

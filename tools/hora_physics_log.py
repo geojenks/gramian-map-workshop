@@ -1,4 +1,5 @@
-# Physics logger for the Hora policy: W16 S1's telemetry script from Wave_manip
+# Physics logger for the Hora policy: W16 S1's telemetry script from sim_project,
+# our own simulation code, which is not public
 # (experiment_log/scripts/w16s1_hora_telemetry_pos.py) with a read-only hook on
 # env.update_low_level_control, which saves per physics step the object state,
 # joint angles, velocities and applied torques, link poses, Jacobians, mass matrix
@@ -28,7 +29,7 @@ this npz as before.  Added fields, all measured from the same contacts/steps:
 Why: the A3 LEAP campaign (w15s8..s25) leaned on per-contact 3D positions
 (link census, contact heights/radii, underside topology); the w13s1 Hora npz
 carries azimuth + link name only.  This closes that gap for the Hora->Allegro
-same-hand reconstruction (Paper 1, A3 second half, George's go 14 Sep 2026).
+same-hand reconstruction (Paper 1, A3 second half, our go 14 Sep 2026).
 
 Consistency check vs the banked w13s1 npz (same seed => same rollout): the
 contact count and azimuth series of the overlapping fields are compared by the

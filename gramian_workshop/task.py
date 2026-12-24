@@ -17,7 +17,7 @@ def load_task(tid):
 class Cup:
     """N contacts equally spaced in azimuth on one ring of a sphere.
 
-    com is the origin. altitude < 0 is below the centre (George's cup)."""
+    com is the origin. altitude < 0 is below the centre (our cup)."""
 
     def __init__(self, task, n, phase0_rad=0.0):
         self.task = task

@@ -2,7 +2,7 @@
  "result": "outputs/follow_l20__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5.json",
  "hand": "l20",
  "leader": "w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5",
- "leader_sha256": "92d8cf206407331cb620a9b629f0e0fe9a92c05c274e93b526380976369737c9",
+ "leader_sha256": "ab76096f57ae6fe663ac904add087f6daae7ccfcef8402f286cf74767fd5a39d",
  "setting": "rate1",
  "rate_limit_per_s": 1.0,
  "lag_s": null,
@@ -9490,7 +9490,7 @@
  "workshop_rev": "84e0000f837cb22d9c8691655945b81581758ed9",
  "retimed": {
   "leader": "outputs/retimed_leaders/w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__x0.988__inertia.json",
-  "sha256": "89bb928a0719d054768b9b44f8c496e4d7cc366d9fcda2be0853202f43642972",
+  "sha256": "9fff903e626f397b7125370634df90344a6390f10b6047b14485a5ffb5c805e2",
   "speed": 0.98797607421875,
   "fit_half_s": 0.10121702600852536,
   "n_fitted": 712,

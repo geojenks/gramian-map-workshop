@@ -64,7 +64,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 E = html.escape
 OWN = "own_hold"
-LEFT_OUT = ("george",)
+LEFT_OUT = ("human1",)
 CURRENT = os.path.join("outputs", "follow__superseded.md")
 PICTURES = os.path.join("outputs", "landing_pictures_12nov")
 RENDERS = os.path.join("outputs", "landing_renders_12nov_e")
@@ -72,7 +72,7 @@ TASK_VIEWS = os.path.join("outputs", "landing_task_views_12nov")
 
 # where a hand's model comes from (the `base` field of the HANDS table)
 SOURCES = {"menagerie": "fetched by the install step", "linker": "fetched by the install step",
-           "local": "kept in the repository", "wave_manip": "needs a model from another project"}
+           "local": "kept in the repository", "sim_project": "needs a model from another project"}
 # plain names for the task cards: (how the ids start, the name on the card)
 TASK_NAMES = [
     ("w10_cup_physical_", "Cup wave"),

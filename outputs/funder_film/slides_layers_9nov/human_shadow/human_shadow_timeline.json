@@ -26,8 +26,8 @@
   "--fit-lift",
   "0",
   "--hide-turn-behind-ball",
-  "--wave-manip",
-  "C:/Users/geo/Documents/Projects/ARIA/Wave_manip",
+  "--sim-project",
+  "C:/Users/geo/Documents/Projects/ARIA/sim_project",
   "--out",
   "outputs/funder_film/slides_layers_9nov/human_shadow/human_shadow.mp4"
  ],

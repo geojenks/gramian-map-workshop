@@ -52,9 +52,10 @@ NOT checked: forces, friction, whether the object would be held or dragged
 back, speed, the palm, the pneu-net bodies against each other beyond the
 gap reported.
 
-Run from the repository root (needs mujoco and ffmpeg):
+Run from the repository root (needs mujoco, ffmpeg and sim_project, our own
+simulation code, which is not public):
     python tools/one_input_pneunets_cannot_reset_beside_recording_21nov.py \
-        --wave-manip <Wave_manip folder> --gramian-map <gramian_map folder>
+        --sim-project <sim_project folder> --gramian-map <gramian_map folder>
 Writes outputs/one_input_pneunets_cannot_reset_beside_recording_21nov/ and
 refuses to overwrite; use --tag for a rerun.
 """
@@ -159,7 +160,7 @@ def patch_point(F, body, names, j_idx):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--azimuth", type=float, default=None)
     ap.add_argument("--elevation", type=float, default=U.ELEVATION, help="camera elevation, deg")
@@ -174,7 +175,7 @@ def main():
         if os.path.exists(f):
             raise SystemExit(f"{f} exists; use --tag")
     os.makedirs(OUT, exist_ok=True)
-    W0 = HM.setup(args.wave_manip, args.gramian_map)
+    W0 = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, s0, s1, idx = W0["L"], W0["R"], W0["half"], W0["s0"], W0["s1"], W0["idx"]
     rid = json.load(open(UPRIGHT_RESULTS))["finger_record"]
     ft = G.finger_table(rid)
@@ -325,7 +326,7 @@ def film(args, L, R, half, s0, s1, idx, fr, ft, ug, fits, fingers, base, turn, r
     azimuth = args.azimuth if args.azimuth is not None else float(np.degrees(np.arctan2(-v[1], -v[0])))
     cam = U.camera(fr, B["h_plate"], azimuth)
     cam.elevation = args.elevation
-    S = A.recorded_scene(args.wave_manip, L, R, half)
+    S = A.recorded_scene(args.sim_project, L, R, half)
     S["m"].vis.global_.offwidth, S["m"].vis.global_.offheight = CW, CH
     models = [S["m"], m]
     datas = [mj.MjData(x) for x in models]

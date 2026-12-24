@@ -1,7 +1,7 @@
 """Short film: the forces a manipulation needs, split into normal and shear for each finger,
 saved as snapshots.
 
-    python tools/render_force_film.py hora --wave-manip <Wave_manip folder> --out hora.mp4
+    python tools/render_force_film.py hora --sim-project <sim_project folder> --out hora.mp4
     python tools/render_force_film.py hora ... --stills 0 2 5   (test pictures, no video)
 
 The Hora part replays data/rl_logs/hora_seed42_30s*.npz (tools/hora_physics_log.py,
@@ -18,10 +18,11 @@ With --checks <folder> (a tools/position_turning_check.py result) the human part
 force targets. At each snapshot it draws the tracked hand and ball, the ball's measured turn and
 where the fingers touch, then shows the fitted hand's position check and turning check.
 
-    python tools/render_force_film.py human --video --wave-manip <Wave_manip folder> --runs follow_shadow.json ... --out human.mp4
+    python tools/render_force_film.py human --video --sim-project <sim_project folder> --runs follow_shadow.json ... --out human.mp4
     (without --video: the earlier cut, the palm-frame wireframe playing live)
 
-Needs mujoco, numpy, PIL and ffmpeg on PATH.
+Needs mujoco, numpy, PIL, ffmpeg on PATH, and sim_project, our own simulation
+code, which is not public.
 """
 import argparse, json, math, os, subprocess, sys, textwrap
 import numpy as np, mujoco as mj
@@ -157,10 +158,10 @@ class Panel:
 
 
 class HoraScene:
-    """The Allegro model and cylinder from Wave_manip's replay, posed from the log's joint angles."""
-    def __init__(s, wave_manip, az, el, dist, look_below, alpha):
+    """The Allegro model and cylinder from sim_project's replay, posed from the log's joint angles."""
+    def __init__(s, sim_project, az, el, dist, look_below, alpha):
         for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-            sys.path.insert(0, os.path.join(wave_manip, sub))
+            sys.path.insert(0, os.path.join(sim_project, sub))
         from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M, URDF_INTERNAL, FINGERS, ig_to_mj_body, tip_pad_from_urdf
         from w16s2_driver import fit_initial_pose
         from w16s4_replay_hora import build_replay_scene
@@ -288,7 +289,7 @@ class Video:
 
 
 def hora(A):
-    sc = HoraScene(A.wave_manip, A.az, A.el, A.dist, A.look_below, A.alpha); Z = sc.Fz
+    sc = HoraScene(A.sim_project, A.az, A.el, A.dist, A.look_below, A.alpha); Z = sc.Fz
     t = Z["t"]; names = [str(x) for x in Z["fingers"]]; mu = float(Z["mu"])
     spin = Z["obj_angvel"].mean(0); axis = spin / np.linalg.norm(spin)
     fr = Forces(t, names, Z["normal_N"], Z["normal_dir"], Z["point"], Z["shear_N"], mu, axis)
@@ -455,13 +456,13 @@ class HumanStage:
 
 
 class Footage:
-    """The recorded take: phone video, cameras, tracked joints, from Wave_manip's human_demo folder."""
+    """The recorded take: phone video, cameras, tracked joints, from sim_project's human_demo folder."""
     DIR = ("data_ext/takes_2026-10-23/phone_tennis_new_cup_20261023_150117.mp4", "derived/takes_2026-10-23/tennis_new_cup/take3_tennis_ball_sam2_rfree.npz",
            "derived/leaders/tennis_new_cup_take3_cameras.json", "derived/leaders/tennis_new_cup_take3_keypoints.json")
 
-    def __init__(s, wave_manip):
+    def __init__(s, sim_project):
         import cv2; s.cv = cv2
-        d = os.path.join(wave_manip, "human_demo"); clip, rows, cams, kp = [os.path.join(d, x) for x in s.DIR]
+        d = os.path.join(sim_project, "human_demo"); clip, rows, cams, kp = [os.path.join(d, x) for x in s.DIR]
         z = np.load(rows, allow_pickle=True); keep = z["held"] & np.isfinite(z["centre"]).all(1); i = np.flatnonzero(keep)
         s.tl = np.round(z["t"][i] - z["t"][i[0]], 5); s.pf = z["phone_frame"][i].astype(float)
         c = json.load(open(cams, encoding="utf-8"))["cameras"]["phone"]
@@ -564,7 +565,7 @@ class Footage:
 
 
 def human_from_video(A, L, F, t, fr, st, pan, rigs, snaps, arrow, cap, mu, names, rate, Rob_fit, B, plane, cur):
-    fps = A.fps; t0, dur = A.start, A.seconds; v = Footage(A.wave_manip); R = L["object"]["radius_m"]
+    fps = A.fps; t0, dur = A.start, A.seconds; v = Footage(A.sim_project); R = L["object"]["radius_m"]
     r_all = [float(t[k]) for k in range(len(t)) if t0 <= t[k] <= t0 + dur]
     v.fit_crop(r_all, B, R, A.crop_margin)
     foot = "Forces derived from tracked motion: comparative, not predictive."
@@ -666,7 +667,7 @@ def human_checks(A):
     for f in F:     # the palm's rotation at each frame, from the two files' points
         b = B[round(f["t"], 5)]; ok = [i for i in range(len(f["station_pos"])) if f["station_pos"][i] is not None and b["station_pos"][i] is not None]
         fits.append(kabsch(np.array([b["station_pos"][i] for i in ok] + [b["obj_pos"]]), np.array([f["station_pos"][i] for i in ok] + [f["obj_pos"]])))
-    v = Footage(A.wave_manip); v.fit_crop([float(t[k]) for k in range(len(t)) if t0 <= t[k] <= t0 + dur], B, R, A.crop_margin)
+    v = Footage(A.sim_project); v.fit_crop([float(t[k]) for k in range(len(t)) if t0 <= t[k] <= t0 + dur], B, R, A.crop_margin)
     rate = float(np.median([C_[k]["turn_deg_s"] for k in ev]))
     side = View(st.look, A.az, A.el, A.fit_dist); side.pos = side.pos + side.up * A.fit_lift
     views = {}
@@ -893,7 +894,7 @@ def human(A):
 def main():
     a = argparse.ArgumentParser(); sub = a.add_subparsers(dest="part", required=True)
     h = sub.add_parser("hora")
-    h.add_argument("--wave-manip", required=True); h.add_argument("--out", required=True)
+    h.add_argument("--sim-project", required=True); h.add_argument("--out", required=True)
     h.add_argument("--start", type=float, default=3.0); h.add_argument("--seconds", type=float, default=10.0)
     h.add_argument("--every", type=float, default=2.0); h.add_argument("--hold", type=float, default=1.6); h.add_argument("--end", type=float, default=2.5)
     h.add_argument("--fps", type=int, default=30); h.add_argument("--stills", type=float, nargs="*")
@@ -906,7 +907,7 @@ def main():
     h.add_argument("--fit-dist", type=float, default=.56); h.add_argument("--fit-seconds", type=float, default=2.0); h.add_argument("--fit-close", type=float, default=.8)
     h.add_argument("--sticks", action="store_true", help="draw the fitted hand as sticks, not its own meshes"); h.add_argument("--fit-stills", action="store_true", help="test pictures of the fitted hand, no video")
     u = sub.add_parser("human")
-    u.add_argument("--video", action="store_true", help="play the recorded video, with the extraction on each frozen frame"); u.add_argument("--wave-manip")
+    u.add_argument("--video", action="store_true", help="play the recorded video, with the extraction on each frozen frame"); u.add_argument("--sim-project")
     u.add_argument("--video-stills", action="store_true", help="test pictures, no video"); u.add_argument("--phone-view", choices=["near", "far"], help="fit shot along the phone's line of sight: from the phone's side, or from the far side (a mirror image)"); u.add_argument("--hide-turn-behind-ball", action="store_true", help="draw faint what the ball hides of the turn's axis and arc"); u.add_argument("--fit-hand", default="leap"); u.add_argument("--crop-margin", type=int, default=70); u.add_argument("--fit-dist", type=float, default=.46); u.add_argument("--fit-lift", type=float, default=.04)
     u.add_argument("--leader", default="tennis_new_cup_take3_handframe__nframesfix"); u.add_argument("--runs", nargs="*", default=[]); u.add_argument("--out", required=True)
     u.add_argument("--start", type=float, default=11.0); u.add_argument("--seconds", type=float, default=10.0)

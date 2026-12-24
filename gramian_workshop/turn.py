@@ -1,7 +1,8 @@
 """cup_turn: the cup turned about the vertical by a make/break wave
 (registration section 4).
 
-DECLARATION (Wave_manip FRAMEWORK.md section 0, rule 2(b)). This is a
+DECLARATION (FRAMEWORK.md section 0, rule 2(b), in sim_project, our own
+simulation code, which is not public). This is a
 kinematic duty schedule for a capability readout, not a controller and not
 unified_v6: nothing is stepped and no contact force is made. It does without
 every canonical feature: the PI hold on the ring anchor, implicit friction,

@@ -8,8 +8,8 @@
  "video": "C:\\Users\\geo\\Documents\\Projects\\gramian-map-workshop\\outputs\\funder_film\\slides_layers_9nov\\hora\\hora.mp4",
  "args": [
   "hora",
-  "--wave-manip",
-  "C:/Users/geo/Documents/Projects/ARIA/Wave_manip",
+  "--sim-project",
+  "C:/Users/geo/Documents/Projects/ARIA/sim_project",
   "--out",
   "outputs/funder_film/slides_layers_9nov/hora/hora.mp4",
   "--run",

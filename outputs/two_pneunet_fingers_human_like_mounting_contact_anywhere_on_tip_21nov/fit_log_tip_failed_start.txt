@@ -19,7 +19,7 @@ Traceback (most recent call last):
   File "C:\Users\geo\Documents\Projects\gramian-map-workshop\tools\two_pneunet_fingers_human_like_mounting_contact_anywhere_on_tip_reach_check_21nov.py", line 119, in spacing
     D = np.linalg.norm(p[:, None] - p[None], axis=-1) + 1e9 * np.eye(len(p))
         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\geo\Documents\Projects\ARIA\Wave_manip\inhand\Lib\site-packages\numpy\linalg\_linalg.py", line 2803, in norm
+  File "C:\Users\geo\Documents\Projects\ARIA\sim_project\inhand\Lib\site-packages\numpy\linalg\_linalg.py", line 2803, in norm
     s = (x.conj() * x).real
          ~~~~~~~~~^~~
 numpy._core._exceptions._ArrayMemoryError: Unable to allocate 544. MiB for an array with shape (4875, 4875, 3) and data type float64

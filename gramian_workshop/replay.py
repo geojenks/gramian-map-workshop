@@ -172,11 +172,12 @@ The runs (replay()), in the order they gate each other:
   what the object does across a jump is the jump's consequence)
   stations  the positive control, no hand: the leader's own stations
             carry the object through this harness. Spheres of radius
-            STATION_PAD_RADIUS_M (Wave_manip's finger_geom_radius) are
+            STATION_PAD_RADIUS_M (finger_geom_radius in sim_project, our own
+            simulation code, which is not public) are
             servoed to the recorded station positions, placed by Rw, t,
-            with Wave_manip's own "native" station servo (STATION_SERVO:
+            with sim_project's own "native" station servo (STATION_SERVO:
             kp 5000 N/m, 5 g, critically damped, 50 N cap), and MuJoCo
-            friction mu stands in for Wave_manip's analytic friction kernel
+            friction mu stands in for sim_project's analytic friction kernel
             (the leader's stations were frictionless condim=1 mocap contacts
             plus that kernel, so its recorded forces are the normal parts).
             The stations are servoed, not mocap, because a mocap body has
@@ -204,13 +205,13 @@ from . import follow as fo
 from .hands import Hand, _mj
 
 ARMATURE = 1e2            # the kinematic drive's joint armature (kg m^2) on every hand joint
-STATION_PAD_RADIUS_M = 0.008   # Wave_manip sim/run_wave_unified.py finger_geom_radius: the
+STATION_PAD_RADIUS_M = 0.008   # sim_project sim/run_wave_unified.py finger_geom_radius: the
                                # leader's mocap finger spheres (condim 1 there)
 STATION_SERVO = {"kp_N_m": 5000.0, "mass_kg": 0.005, "force_limit_N": 50.0,
-                 "damping": "critical"}   # Wave_manip unified_v6/bridge/server.py SCENE_DEFAULTS
+                 "damping": "critical"}   # sim_project unified_v6/bridge/server.py SCENE_DEFAULTS
                                           # servo_kp, station_mass, force_limit; servo_kv None =
                                           # critical (its "native" station route)
-STATION_INTEGRATOR = "implicit"   # Wave_manip sim/run_wave_unified.py integrator="implicit" at
+STATION_INTEGRATOR = "implicit"   # sim_project sim/run_wave_unified.py integrator="implicit" at
                                   # timestep 0.002: a 5 g station on a 5000 N/m servo (1000 rad/s)
                                   # is unstable under Euler at that step (tried: 47 mm off by the
                                   # first frame, 425 m by the end), stable with the servo's
@@ -1254,11 +1255,11 @@ def stations_control(leader, Rw, t, mu, g_hand, Rs, axis, k0, k1, centre_tol_m,
     d_on = [station_on_distance(leader, i) for i in range(n)]
     return {"summary": summary(rows, leader, centre_tol_m),
             "settings": {"pad_radius_m": pad_radius,
-                         "pad_radius_source": ("Wave_manip sim/run_wave_unified.py "
+                         "pad_radius_source": ("sim_project sim/run_wave_unified.py "
                                                "finger_geom_radius, the leader's mocap finger "
                                                "spheres"),
                          "station_servo": info["station_servo"],
-                         "station_servo_source": ("Wave_manip unified_v6/bridge/server.py "
+                         "station_servo_source": ("sim_project unified_v6/bridge/server.py "
                                                   "SCENE_DEFAULTS servo_kp, station_mass, "
                                                   "force_limit; critically damped (servo_kv "
                                                   "None); the leader itself used mocap "
@@ -1276,7 +1277,7 @@ def stations_control(leader, Rw, t, mu, g_hand, Rs, axis, k0, k1, centre_tol_m,
                          "friction": "MuJoCo contact friction mu (condim 3) in place of the "
                                      "leader's analytic kernel; its stations were condim 1",
                          "contact_options": contact_options(model),
-                         "integrator_source": ("Wave_manip sim/run_wave_unified.py "
+                         "integrator_source": ("sim_project sim/run_wave_unified.py "
                                                'integrator="implicit" at timestep 0.002; the '
                                                "station servo is unstable under Euler at that "
                                                "step (STATION_INTEGRATOR)"),

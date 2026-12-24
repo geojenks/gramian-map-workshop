@@ -74,7 +74,8 @@ tool reports it).
 
 Run from the repository root (after the shape export):
     python tools/two_pneunet_fingers_human_like_mounting_reach_check_21nov.py \
-        --wave-manip <path to Wave_manip> --gramian-map <path to gramian_map>
+        --sim-project <path to sim_project> --gramian-map <path to gramian_map>
+(sim_project is our own simulation code, which is not public.)
 Writes outputs/two_pneunet_fingers_human_like_mounting_21nov/reach_check_report.txt
 and reach_check_results.json.
 """
@@ -241,9 +242,9 @@ def good(m):
 _W = {}
 
 
-def setup(wave_manip, gm):
+def setup(sim_project, gm):
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(wave_manip, sub))
+        sys.path.insert(0, os.path.join(sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     L = A.load_recording()
     R, half = CYL_URDF_RADIUS_M * L["scale"], CYL_URDF_HALFLEN_M * L["scale"]
@@ -265,12 +266,12 @@ def task(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--time-one-cost", action="store_true", help="time the search's cost once per finger and stop; writes nothing")
     args = ap.parse_args()
-    W = setup(args.wave_manip, args.gramian_map)
+    W = setup(args.sim_project, args.gramian_map)
     L, R, half, tab = W["L"], W["R"], W["half"], W["tab"]
     t = L["t"]
     if args.time_one_cost:
@@ -291,7 +292,7 @@ def main():
     jobs = [(ci, j) for ci in range(len(CONFIGS)) for j in range(4)]
     res = {"round": old["round"], "tilt_limit_deg": TILT_LIMIT_DEG, "mount_weight": MOUNT_WEIGHT, "body_weight": BC.BODY_WEIGHT,
            "mountings": {c[0]: [None] * 4 for c in CONFIGS}}
-    with mp.Pool(args.workers, initializer=setup, initargs=(args.wave_manip, args.gramian_map)) as pool:
+    with mp.Pool(args.workers, initializer=setup, initargs=(args.sim_project, args.gramian_map)) as pool:
         for ci, j, m in pool.imap_unordered(task, jobs):
             res["mountings"][CONFIGS[ci][0]][j] = m
             print(CONFIGS[ci][0], "\n" + line(m), flush=True)

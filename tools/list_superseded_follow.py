@@ -30,8 +30,18 @@ def _git(*args):
                           check=True).stdout.strip()
 
 
-def first_commit_time(rel):
-    """Unix time of the first commit that added `rel`, or None if untracked."""
+def renames():
+    """(new path, old path) of every file renamed in the history, latest first."""
+    out = _git("log", "-M", "--diff-filter=R", "--name-status", "--format=")
+    return [(new, old) for _, old, new in (ln.split("\t") for ln in out.splitlines() if ln)]
+
+
+def first_commit_time(rel, moved=()):
+    """Unix time of the first commit that added `rel`, or None if untracked. A
+    file renamed since (`moved`, from renames()) counts from its first name."""
+    for new, old in moved:
+        if rel == new:
+            rel = old
     out = _git("log", "--diff-filter=A", "--format=%ct", "--", rel)
     return int(out.splitlines()[-1]) if out else None
 
@@ -53,12 +63,13 @@ def main():
     ap.add_argument("--out", default=None, help="also write the list as Markdown here")
     a = ap.parse_args()
     t_check = int(_git("log", "-1", "--format=%ct", CHECK_COMMIT))
+    moved = renames()
     sup, other = [], []
     for p in sorted(glob.glob(os.path.join(ROOT, "outputs", "follow_*.json"))):
         rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
         if "__margins" in rel:
             continue
-        why = rules(rel, first_commit_time(rel), t_check)
+        why = rules(rel, first_commit_time(rel, moved), t_check)
         (sup if why else other).append((rel, why))
     lines = [f"Superseded, need a fresh placement search: {len(sup)}"]
     lines += [f"- `{rel}`: {'; '.join(why)}" for rel, why in sup]

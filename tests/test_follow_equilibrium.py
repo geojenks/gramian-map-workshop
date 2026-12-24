@@ -47,7 +47,7 @@ class Qualify(unittest.TestCase):
             self.assertIsNotNone(eq)
             self.assertEqual(eq["M"].shape, (1, 4))
             self.assertEqual(list(eq["hinge"]), [False, True, True, True])
-        for key in ("human_vc", "george_kp"):
+        for key in ("human_vc", "human1_kp"):
             hand = fo.Hand(key)
             self.assertTrue(all(fo.FingerIK(hand, f).eq is None for f in hand.fingers), key)
 
@@ -160,13 +160,13 @@ class Pose(unittest.TestCase):
 @unittest.skipIf(mujoco is None, "mujoco not installed")
 class RigidUnchanged(unittest.TestCase):
     def test_no_new_keys(self):
-        stored = os.path.join(ROOT, "outputs", "follow_george_kp__tennis_new_cup_take3_handframe.json")
+        stored = os.path.join(ROOT, "outputs", "follow_human1_kp__tennis_new_cup_take3_handframe.json")
         leader = os.path.join(ROOT, "data", "leaders", "tennis_new_cup_take3_handframe.json")
         with open(stored) as fh:
             P = json.load(fh)
         with open(leader) as fh:
             L = json.load(fh)
-        r = fo.follow("george_kp", L, n_eval=3, placement=P)
+        r = fo.follow("human1_kp", L, n_eval=3, placement=P)
         self.assertNotIn("pose", r["settings"])
         self.assertFalse(any("equilibrium" in x for fr in r["frames"] for x in fr["fingers"]))
 

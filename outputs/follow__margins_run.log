@@ -5,36 +5,36 @@ allegro on hold_allegro__self__selfoverlapfix: {'green': 2}; red because {}; ass
    scale margin: smallest 189 (frame 0)
    disturbance margin: smallest 52.94 (frame 0, worst direction -ty)
     no finger is amber or red, no joint is past a limit
-george_clip: note: outputs/follow_george_clip__hold_george_clip__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
-george_clip on hold_george_clip__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 505.5 s
+human1_clip: note: outputs/follow_human1_clip__hold_human1_clip__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
+human1_clip on hold_human1_clip__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 505.5 s
    per finger: {('index', 'green'): 2, ('little', 'green'): 2, ('middle', 'green'): 2, ('ring', 'green'): 2, ('thumb', 'green'): 2}
    overlap (deepest part of each posed finger, per frame): median 0.10 mm, max 2.40 mm; allowed 3 mm at the contact, other contact {'allowed': True, 'max_overlap_m': 0.003}
    scale margin: smallest 396 (frame 0)
    disturbance margin: smallest 38.5 (frame 0, worst direction -tx)
     no finger is amber or red, no joint is past a limit
-george_kp: note: outputs/follow_george_kp__hold_george_kp__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
-george_kp on hold_george_kp__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 5.1 s
+human1_kp: note: outputs/follow_human1_kp__hold_human1_kp__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
+human1_kp on hold_human1_kp__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 5.1 s
    per finger: {('index', 'green'): 2, ('little', 'green'): 2, ('middle', 'green'): 2, ('ring', 'green'): 2, ('thumb', 'green'): 2}
    overlap (deepest part of each posed finger, per frame): median 0.84 mm, max 1.36 mm; allowed 3 mm at the contact, other contact {'allowed': True, 'max_overlap_m': 0.003}
    scale margin: smallest 832 (frame 0)
    disturbance margin: smallest 29.1 (frame 0, worst direction -tx)
     no finger is amber or red, no joint is past a limit
-george_kp_wide: note: outputs/follow_george_kp_wide__hold_george_kp_wide__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
-george_kp_wide on hold_george_kp_wide__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 138.1 s
+human1_kp_wide: note: outputs/follow_human1_kp_wide__hold_human1_kp_wide__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
+human1_kp_wide on hold_human1_kp_wide__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 138.1 s
    per finger: {('index', 'green'): 2, ('little', 'green'): 2, ('middle', 'green'): 2, ('ring', 'green'): 2, ('thumb', 'green'): 2}
    overlap (deepest part of each posed finger, per frame): median 0.32 mm, max 0.60 mm; allowed 3 mm at the contact, other contact {'allowed': True, 'max_overlap_m': 0.003}
    scale margin: smallest 452 (frame 0)
    disturbance margin: smallest 56.08 (frame 0, worst direction +tz)
     no finger is amber or red, no joint is past a limit
-george_measured: note: outputs/follow_george_measured__hold_george_measured__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
-george_measured on hold_george_measured__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 7.3 s
+human1_measured: note: outputs/follow_human1_measured__hold_human1_measured__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
+human1_measured on hold_human1_measured__self__selfoverlapfix: {'green': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 7.3 s
    per finger: {('index', 'green'): 2, ('little', 'green'): 2, ('middle', 'green'): 2, ('ring', 'green'): 2, ('thumb', 'green'): 2}
    overlap (deepest part of each posed finger, per frame): median 0.37 mm, max 1.06 mm; allowed 3 mm at the contact, other contact {'allowed': True, 'max_overlap_m': 0.003}
    scale margin: smallest 464 (frame 0)
    disturbance margin: smallest 33.85 (frame 0, worst direction +fy)
     no finger is amber or red, no joint is past a limit
-george_measured_thumb: note: outputs/follow_george_measured_thumb__hold_george_measured_thumb__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
-george_measured_thumb on hold_george_measured_thumb__self__selfoverlapfix: {'amber': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 5.3 s
+human1_measured_thumb: note: outputs/follow_human1_measured_thumb__hold_human1_measured_thumb__self__selfoverlapfix__fixed.json has no placement key; re-scoring its placement anyway
+human1_measured_thumb on hold_human1_measured_thumb__self__selfoverlapfix: {'amber': 2}; red because {}; assignment {'index': 0, 'middle': 1, 'ring': 2, 'little': 3, 'thumb': 4}; placement cost 0.00 mm; respaced by [0, 0, 0, 0, 0] deg; 5.3 s
    per finger: {('index', 'green'): 2, ('little', 'amber'): 2, ('middle', 'green'): 2, ('ring', 'green'): 2, ('thumb', 'green'): 2}
    overlap (deepest part of each posed finger, per frame): median 1.53 mm, max 3.47 mm; allowed 3 mm at the contact, other contact {'allowed': True, 'max_overlap_m': 0.003}
    scale margin: smallest at least 1024 (frame 0)

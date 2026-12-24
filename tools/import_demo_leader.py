@@ -1,8 +1,9 @@
 """Turn a recorded human demonstration (a gramian-workshop/leader@1 file with
-no forces, from Wave_manip human_demo/derived/leaders/) into a leader the
-follow check can use, by deriving the contact forces.
+no forces, from human_demo/derived/leaders/ in sim_project, our own simulation
+code, which is not public) into a leader the follow check can use, by deriving
+the contact forces.
 
-    python tools/import_demo_leader.py --wave-manip ../wave_manip \
+    python tools/import_demo_leader.py --sim-project ../sim_project \
         --path human_demo/derived/leaders/tennis_new_cup_take3_leader.json [--rev origin/master]
         ->  data/leaders/<name>_derived.json
 
@@ -70,13 +71,13 @@ def local_fit(t, X, half):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--path", required=True)
     ap.add_argument("--rev", default="origin/master")
     a = ap.parse_args()
-    raw = subprocess.run(["git", "-C", a.wave_manip, "show", f"{a.rev}:{a.path}"],
+    raw = subprocess.run(["git", "-C", a.sim_project, "show", f"{a.rev}:{a.path}"],
                          capture_output=True, text=True, check=True).stdout
-    commit = subprocess.run(["git", "-C", a.wave_manip, "rev-parse", a.rev],
+    commit = subprocess.run(["git", "-C", a.sim_project, "rev-parse", a.rev],
                             capture_output=True, text=True).stdout.strip()
     L = json.loads(raw)
     F = L["frames"]
@@ -137,7 +138,7 @@ def main():
     name = os.path.splitext(os.path.basename(a.path))[0].replace("_leader", "") + "_derived"
     lead = {**{k: v for k, v in L.items() if k != "frames"},
             "id": name, "name": L.get("name", name) + " (forces derived)",
-            "kind": "human demonstration, three-camera keypoints (Wave_manip human_demo)",
+            "kind": "human demonstration, three-camera keypoints (sim_project human_demo)",
             "object": {**L["object"], "mass_kg": m,
                        "mass_note": f"ASSUMED {m} kg (ITF tennis-ball spec midpoint) for the derived forces "
                                     "only; not measured in the demo"},

@@ -19,7 +19,8 @@ these changes only:
 GEOMETRY ONLY, nothing simulated. Comparative, not predictive.
 
 Run from the repository root:
-    python tools/two_pneunet_fingers_contact_anywhere_on_tip_clip_22nov.py         --wave-manip <path to Wave_manip> --gramian-map <path to gramian_map>
+    python tools/two_pneunet_fingers_contact_anywhere_on_tip_clip_22nov.py         --sim-project <path to sim_project> --gramian-map <path to gramian_map>
+(sim_project is our own simulation code, which is not public.)
 Writes into the refit's output folder; refuses to overwrite (use --tag).
 """
 import argparse
@@ -140,7 +141,7 @@ def min_dist(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--mounting", default=None)
     ap.add_argument("--azimuth", type=float, default=35.0)
@@ -150,7 +151,7 @@ def main():
     ap.add_argument("--stills-only", action="store_true")
     args = ap.parse_args()
     from PIL import Image, ImageDraw, ImageFont
-    W = HM.setup(args.wave_manip, args.gramian_map)
+    W = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, tab, sh, idx = W["L"], W["R"], W["half"], W["tab"], W["sh"], W["idx"]
     s0, s1 = W["s0"], W["s1"]
     t = L["t"]
@@ -217,7 +218,7 @@ def main():
     cam = mj.MjvCamera()
     cam.lookat[:] = L["op"][s0:s1 + 1].mean(0) + [0, 0, 0.45 * (plate - L["op"][s0][2])]
     cam.distance, cam.azimuth, cam.elevation = 0.42, args.azimuth, args.elevation
-    S = A.recorded_scene(args.wave_manip, L, R, half)
+    S = A.recorded_scene(args.sim_project, L, R, half)
     S["m"].vis.global_.offwidth, S["m"].vis.global_.offheight = CW, CH
     mC = U.contacts_scene(L, {"s": s0}, R, half)
     models = [S["m"], mC]

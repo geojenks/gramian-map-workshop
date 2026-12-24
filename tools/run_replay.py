@@ -21,7 +21,7 @@ contact), or given with
 (servo drive) feeds forward the contact load and weight only, not the
 motion and damping torques (replay.py, "The drive"): the other sensitivity.
 
-Set GMW_MENAGERIE / GMW_WAVE_MANIP as for tools/run_follow.py.
+Set GMW_MENAGERIE / GMW_SIM_PROJECT as for tools/run_follow.py.
 """
 import argparse
 import json

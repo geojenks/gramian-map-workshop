@@ -146,7 +146,7 @@
   },
   "hand_model_sha256": "cd375e028db6921812400ef0cf76df874e863f6aa4bbc0e648a889b57ea75010",
   "leader": "w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n4",
-  "leader_sha256": "69ccc919d7a484233a6833ef5de57a843186b6511249816f6f6c442a6b17781b",
+  "leader_sha256": "4ebd28fd2bed36ac0e8a78d578363c4c4bc961b0d6ddb95ec5137da0cb7c3883",
   "seed": 0,
   "respace": false,
   "place": {
@@ -158,7 +158,7 @@
   "ik_iters": 60,
   "allowed_overlap_m": 0.003,
   "other_overlap_m": 0.003,
-  "search_code_sha256": "68329306cd8bcde36beb1b367bc93006c00ff34e9782dcf4de48fddd71161b6f",
+  "search_code_sha256": "4779299ba7802a97911aa606ff9dc507ed0a5708f7130d81fd0e8bc899aaf0e9",
   "mujoco": "3.17.0",
   "numpy": "2.5.4"
  },

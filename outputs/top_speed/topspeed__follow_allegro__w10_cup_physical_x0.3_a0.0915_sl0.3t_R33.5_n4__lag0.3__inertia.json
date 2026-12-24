@@ -2,7 +2,7 @@
  "result": "outputs/follow_allegro__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n4.json",
  "hand": "allegro",
  "leader": "w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n4",
- "leader_sha256": "7417a2812a2acccbc7965bfc08df3759248770d6f268fe3fe2f77b7f84e0fe20",
+ "leader_sha256": "0f38c045d9bc96c459a16b3f8d753248ec490ea79c4bd8c5c0a40ac5dec3fbb5",
  "setting": "lag0.3",
  "rate_limit_per_s": null,
  "lag_s": 0.3,

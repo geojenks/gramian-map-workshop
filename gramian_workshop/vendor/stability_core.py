@@ -1,7 +1,7 @@
 """VENDORED VERBATIM -- do not edit by hand; regenerate with
 tools/vendor_w20.py.
 
-Source: geojenks/Wave_manip unified_v6/bridge/stability.py
+Source: sim_project (private) unified_v6/bridge/stability.py
 Source commit (last to touch the file): 217746b6812c9bd14409a7bb6dfea1ec3eeabf01
 Source sha256: be483b1b3cd671fed5ea13441c73b5bcfadfecec861fe1f123de2d0c4124d0d4
 

@@ -287,7 +287,7 @@ Assumed, not measured: the squeeze (0.217 N), the 4 s stroke and the rest of the
 
 Media, in `outputs/pneunet_arrangement_replicates_rl_stroke_20nov/`: `recorded_then_arrangement_weight_carried.mp4` (the recorded section five times slower, then the arrangement; dots are the logged contact paths), `recorded_then_arrangement_cylinder_free.mp4`, `recorded_then_arrangement_cylinder_driven_along_logged_motion.mp4`, each with `_recorded.png` and `_arrangement.png` stills. Logs (`log_*.csv`), models (`model_*.xml`) and `arrangement_results.json` are in the same folder.
 
-Command, from the repository root: `python tools/pneunet_arrangement_replicates_rl_stroke_20nov.py --wave-manip <path to Wave_manip>` (needs `mujoco` and ffmpeg; `--no-film` skips the clips).
+Command, from the repository root: `python tools/pneunet_arrangement_replicates_rl_stroke_20nov.py --sim-project <path to sim_project>` (needs sim_project, our own simulation code, which is not public, and `mujoco` and ffmpeg; `--no-film` skips the clips).
 
 Not done: the same with the two-pneu-net fingers; a return stroke; a finite-element run.
 
@@ -324,7 +324,7 @@ Assumed, not measured: the share of the squeeze limit (0.5), the 4 s stroke and 
 
 Media, in `outputs/pneunet_upright_arrangement_replicates_rl_stroke_21nov/`: `recorded_contacts_reenactment_weight_carried.mp4`, three columns playing together at the same fraction of the stroke (the recording, the extracted contact points with their triangle and force arrows, the re-enactment), with `_stroke_start.png`, `_stroke_middle.png` and `_stroke_end.png` stills. There is no clip of the free cylinder because that run stops before the stroke. Logs, models and `arrangement_results.json` are in the same folder.
 
-Command, from the repository root: `python tools/pneunet_upright_arrangement_replicates_rl_stroke_21nov.py --wave-manip <path to Wave_manip>` (needs `mujoco` and ffmpeg; `--no-film` skips the clip; `--azimuth` and `--elevation` move the camera). The third finger stands behind the cylinder from the default camera and is seen through it; a steeper view (`_view_from_above` stills in the same folder) did not show it better.
+Command, from the repository root: `python tools/pneunet_upright_arrangement_replicates_rl_stroke_21nov.py --sim-project <path to sim_project>` (needs `mujoco` and ffmpeg; `--no-film` skips the clip; `--azimuth` and `--elevation` move the camera). The third finger stands behind the cylinder from the default camera and is seen through it; a steeper view (`_view_from_above` stills in the same folder) did not show it better.
 
 Not done: finding why the simulated squeeze is a third of the fitted one; the two-pneu-net fingers; a return stroke; a finite-element run.
 

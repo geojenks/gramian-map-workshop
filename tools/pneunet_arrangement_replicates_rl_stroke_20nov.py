@@ -31,9 +31,10 @@ equally); friction between finger and cylinder (the log's value for the
 cylinder); the duration of the simulated stroke; the thresholds that pick
 the sections.
 
-Run from the repository root with a Python that has mujoco (needs ffmpeg):
+Run from the repository root with a Python that has mujoco (needs ffmpeg, and
+sim_project, our own simulation code, which is not public):
 
-    python tools/pneunet_arrangement_replicates_rl_stroke_20nov.py --wave-manip <Wave_manip folder>
+    python tools/pneunet_arrangement_replicates_rl_stroke_20nov.py --sim-project <sim_project folder>
 
 Writes outputs/pneunet_arrangement_replicates_rl_stroke_20nov/.
 """
@@ -606,9 +607,9 @@ def camera(fr):
     return cam
 
 
-def recorded_scene(wave_manip, L, R, half):
+def recorded_scene(sim_project, L, R, half):
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(wave_manip, sub))
+        sys.path.insert(0, os.path.join(sim_project, sub))
     from w16s1_hora_scout import URDF_INTERNAL, FINGERS, ig_to_mj_body, tip_pad_from_urdf
     from w16s2_driver import fit_initial_pose
     from w16s4_replay_hora import build_replay_scene
@@ -780,11 +781,11 @@ RUNS = [  # name, support, inputs vary, what it is
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", default=os.path.join(ROOT, "..", "ARIA", "Wave_manip"))
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--no-film", action="store_true")
     A = ap.parse_args()
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(A.wave_manip, sub))
+        sys.path.insert(0, os.path.join(A.sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     os.makedirs(OUT, exist_ok=True)
     L = load_recording()
@@ -910,13 +911,13 @@ def main():
     print("\n".join(rep), flush=True)
     if not A.no_film:
         n0 = len(rep)
-        S = recorded_scene(A.wave_manip, L, R, half)
+        S = recorded_scene(A.sim_project, L, R, half)
         d = mj.MjData(S["m"])
         errs = []
         for k in range(sec["s"], sec["e"] + 1, 5):
             pose_recorded(S, d, L["Z"], k)
             errs += [np.linalg.norm(d.xpos[b] - L["Z"]["body"][k, i, :3]) for b, i in S["pairs"]]
-        rep += ["", f"Replay of the recording (Wave_manip's hand model posed from the logged joint angles): links off "
+        rep += ["", f"Replay of the recording (sim_project's hand model posed from the logged joint angles): links off "
                 f"the logged link positions by median {1e3 * np.median(errs):.2f} mm, at most {1e3 * np.max(errs):.2f} mm "
                 "over the section."]
         note = f"stroke takes {T_STROKE - T_FREE:g} s here, {rec['duration_s']:.2f} s in the recording"

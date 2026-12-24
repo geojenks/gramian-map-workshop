@@ -42,7 +42,8 @@ length of that line is measure 1. The frame is padded to 1920 x 1080.
 
 Run from the repository root (needs mujoco, ffmpeg):
     python tools/two_pneunet_fingers_human_like_mounting_clip_21nov.py \
-        --wave-manip <Wave_manip> --gramian-map <gramian_map>
+        --sim-project <sim_project> --gramian-map <gramian_map>
+(sim_project is our own simulation code, which is not public.)
 Writes into outputs/two_pneunet_fingers_human_like_mounting_21nov/; refuses to
 overwrite a clip that exists (use --tag for another view).
 --smoke: draw one still of the four fingers at upright starting placements,
@@ -165,7 +166,7 @@ def min_dist(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--mounting", default=None)
     ap.add_argument("--azimuth", type=float, default=35.0)
@@ -174,7 +175,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
     from PIL import Image, ImageDraw, ImageFont
-    W = HM.setup(args.wave_manip, args.gramian_map)
+    W = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, tab, sh, idx = W["L"], W["R"], W["half"], W["tab"], W["sh"], W["idx"]
     s0, s1 = W["s0"], W["s1"]
     t = L["t"]
@@ -230,7 +231,7 @@ def main():
     cam = mj.MjvCamera()
     cam.lookat[:] = L["op"][s0:s1 + 1].mean(0) + [0, 0, 0.45 * (plate - L["op"][s0][2])]
     cam.distance, cam.azimuth, cam.elevation = 0.42, args.azimuth, args.elevation
-    S = A.recorded_scene(args.wave_manip, L, R, half)
+    S = A.recorded_scene(args.sim_project, L, R, half)
     S["m"].vis.global_.offwidth, S["m"].vis.global_.offheight = CW, CH
     mC = U.contacts_scene(L, {"s": s0}, R, half)
     models = [S["m"], mC]

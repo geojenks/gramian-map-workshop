@@ -1,8 +1,9 @@
-"""Write the workshop's task files from Wave_manip's banked W20 logs.
+"""Write the workshop's task files from the banked W20 logs of sim_project,
+our own simulation code, which is not public.
 
-    python tools/export_tasks.py --wave-manip ../wave_manip
+    python tools/export_tasks.py --sim-project ../sim_project
 
-Reads only (never writes into Wave_manip). Every constant in a task file
+Reads only (never writes into sim_project). Every constant in a task file
 is read from a banked log by key path, and the task file records the file,
 its sha256, the commit and the key, so no number is typed by hand.
 
@@ -48,9 +49,9 @@ def flag_value(command, flag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     a = ap.parse_args()
-    wm = os.path.abspath(a.wave_manip)
+    wm = os.path.abspath(a.sim_project)
     os.makedirs(OUT, exist_ok=True)
 
     vals, prov = {}, {}
@@ -74,7 +75,7 @@ def main():
         "torque_scale_L_m": vals["L_m"],
         "contact_ring": {"altitude_deg": vals["contact_altitude_deg"],
                          "note": "fingertips in one stationary ring below "
-                                 "the centre (George, 6 Oct)"},
+                                 "the centre (ours, 6 Oct)"},
         "source": {"registration": REGISTRATION, "keys": prov},
         "caveat": "SIMULATION ONLY -- comparative, not predictive",
     }

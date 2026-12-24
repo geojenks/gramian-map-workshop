@@ -2,7 +2,8 @@
 
 Needs `mujoco` (pip install -e .[hands]) and the hand models: run
 tools/fetch_hands.py once (it also builds `l20_public` from Linker's public
-URDF), or set GMW_MENAGERIE / GMW_WAVE_MANIP to local checkouts.
+URDF), or set GMW_MENAGERIE / GMW_SIM_PROJECT to local checkouts (sim_project
+is our own simulation code, which is not public).
 
 One rule for every hand, stated rather than tuned per hand:
   fingertip point  the vertex of the distal link's collision geometry
@@ -33,7 +34,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_MENAGERIE = os.path.join(ROOT, "external", "mujoco_menagerie")
-DEFAULT_WAVE_MANIP = os.path.join(ROOT, "external", "wave_manip_models")
+DEFAULT_SIM_PROJECT = os.path.join(ROOT, "external", "sim_project_models")
 DEFAULT_LINKER = os.path.join(ROOT, "external", "linker_l20_public")
 
 HANDS = {
@@ -72,7 +73,7 @@ HANDS = {
         "fingers": {"f0": "F0/finger_distal", "f1": "F1/finger_distal",
                     "f2": "F2/finger_distal"}},
     "l20": {
-        "name": "Linker L20", "base": "wave_manip",
+        "name": "Linker L20", "base": "sim_project",
         "file": "linker_l20_right/l20_right.xml",
         "fingers": {"thumb": "thumb_distal", "index": "index_distal",
                     "middle": "middle_distal", "ring": "ring_distal",
@@ -103,41 +104,41 @@ HANDS = {
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
-    "george_clip": {
-        "name": "George's right hand, skeleton of the tennis-cup clip itself (thumb from keypoints; VC 1998 muscles)",
-        "base": "local", "file": "human_vc1998_measured_george_right_tennis_cup_clip_arch_thumbkp_wide/hand.xml",
-        # tools/build_human_hand.py --measured data/hands/measured/george_right_tennis_cup_clip.json --arch
-        #   --thumb-keypoints data/hands/measured/george_thumb_from_keypoints.json --wide-ranges
+    "human1_clip": {
+        "name": "A person's right hand, skeleton of the tennis-cup clip itself (thumb from keypoints; VC 1998 muscles)",
+        "base": "local", "file": "human_vc1998_measured_human1_right_tennis_cup_clip_arch_thumbkp_wide/hand.xml",
+        # tools/build_human_hand.py --measured data/hands/measured/human1_right_tennis_cup_clip.json --arch
+        #   --thumb-keypoints data/hands/measured/human1_thumb_from_keypoints.json --wide-ranges
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
-    "george_kp_wide": {
-        "name": "George's right hand (measured; thumb from keypoints; ranges from his demo; VC 1998 muscles)",
-        "base": "local", "file": "human_vc1998_measured_george_right_arch_thumbkp_wide/hand.xml",
+    "human1_kp_wide": {
+        "name": "A person's right hand (measured; thumb from keypoints; ranges from their demo; VC 1998 muscles)",
+        "base": "local", "file": "human_vc1998_measured_human1_right_arch_thumbkp_wide/hand.xml",
         # tools/build_human_hand.py --measured ... --arch --thumb-keypoints ... --wide-ranges
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
-    "george_kp": {
-        "name": "George's right hand (measured; thumb from keypoints; VC 1998 muscles; arch assumed)",
-        "base": "local", "file": "human_vc1998_measured_george_right_arch_thumbkp/hand.xml",
-        # tools/build_human_hand.py --measured data/hands/measured/george_right_2026-10-25.json --arch
-        #   --thumb-keypoints data/hands/measured/george_thumb_from_keypoints.json
+    "human1_kp": {
+        "name": "A person's right hand (measured; thumb from keypoints; VC 1998 muscles; arch assumed)",
+        "base": "local", "file": "human_vc1998_measured_human1_right_arch_thumbkp/hand.xml",
+        # tools/build_human_hand.py --measured data/hands/measured/human1_right_2026-10-25.json --arch
+        #   --thumb-keypoints data/hands/measured/human1_thumb_from_keypoints.json
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
-    "george_measured_thumb": {
-        "name": "George's right hand, measured thumb base (26 Oct; VC 1998 muscles; arch assumed)",
-        "base": "local", "file": "human_vc1998_measured_george_right_arch_thumb/hand.xml",
-        # tools/build_human_hand.py --measured data/hands/measured/george_right_2026-10-25.json --arch
-        #   --thumb data/hands/measured/george_right_thumb_base_2026-10-26.json
+    "human1_measured_thumb": {
+        "name": "A person's right hand, measured thumb base (26 Oct; VC 1998 muscles; arch assumed)",
+        "base": "local", "file": "human_vc1998_measured_human1_right_arch_thumb/hand.xml",
+        # tools/build_human_hand.py --measured data/hands/measured/human1_right_2026-10-25.json --arch
+        #   --thumb data/hands/measured/human1_right_thumb_base_2026-10-26.json
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
-    "george_measured": {
-        "name": "George's right hand (measured 25 Oct; VC 1998 muscles; arch assumed)", "base": "local",
-        "file": "human_vc1998_measured_george_right_arch/hand.xml",
-        # tools/build_human_hand.py --measured data/hands/measured/george_right_2026-10-25.json --arch
+    "human1_measured": {
+        "name": "A person's right hand (measured 25 Oct; VC 1998 muscles; arch assumed)", "base": "local",
+        "file": "human_vc1998_measured_human1_right_arch/hand.xml",
+        # tools/build_human_hand.py --measured data/hands/measured/human1_right_2026-10-25.json --arch
         "fingers": {"index": "index_distal", "middle": "middle_distal",
                     "ring": "ring_distal", "little": "little_distal",
                     "thumb": "thumb_distal"}},
@@ -196,7 +197,7 @@ def model_path(key):
     elif spec["base"] == "linker":
         base = DEFAULT_LINKER
     else:
-        base = os.environ.get("GMW_WAVE_MANIP", DEFAULT_WAVE_MANIP)
+        base = os.environ.get("GMW_SIM_PROJECT", DEFAULT_SIM_PROJECT)
     return os.path.join(base, spec["file"])
 
 
@@ -333,7 +334,7 @@ class Hand:
         if not os.path.exists(self.path):
             raise FileNotFoundError(
                 f"{self.path} not found: run tools/fetch_hands.py, or set "
-                "GMW_MENAGERIE / GMW_WAVE_MANIP")
+                "GMW_MENAGERIE / GMW_SIM_PROJECT")
         self.model = mj.MjModel.from_xml_path(self.path)
         # the build tool's fit report if the hand was built from records
         self.record = record_report(self.path)

@@ -106,7 +106,7 @@
   },
   "hand_model_sha256": "ea8cb89a0ebc617adfb8165183979e30a8478717f9429ca1f7f6cce1428a0f62",
   "leader": "tennis_new_cup_take3_handframe__nframesfix",
-  "leader_sha256": "4a56d19f968467e21b5ab12be79cd1a0cd070790a17878c635d309288e213af6",
+  "leader_sha256": "52b6539d0ae6898e01457ab4d19f501fd3da2228220328bf3553cce99969c2a2",
   "seed": 0,
   "respace": false,
   "place": {
@@ -118,7 +118,7 @@
   "ik_iters": 60,
   "allowed_overlap_m": 0.003,
   "other_overlap_m": 0.003,
-  "search_code_sha256": "68329306cd8bcde36beb1b367bc93006c00ff34e9782dcf4de48fddd71161b6f",
+  "search_code_sha256": "4779299ba7802a97911aa606ff9dc507ed0a5708f7130d81fd0e8bc899aaf0e9",
   "mujoco": "3.6.0",
   "numpy": "2.4.3"
  },

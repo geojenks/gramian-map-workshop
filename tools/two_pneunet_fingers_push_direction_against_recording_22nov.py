@@ -23,7 +23,7 @@ log time:
   5. friction over normal, each side.
 Each as median with the 10th and 90th percentiles.
 
-Usage: python <this> --wave-manip <path> --run <folder> <key> [--run <folder> <key> ...] --out <report path>
+Usage: python <this> --sim-project <path> --run <folder> <key> [--run <folder> <key> ...] --out <report path>
 """
 import argparse
 import csv
@@ -57,12 +57,12 @@ def mps(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--run", nargs=2, action="append", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(a.wave_manip, sub))
+        sys.path.insert(0, os.path.join(a.sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     L = A.load_recording()
     R, half = CYL_URDF_RADIUS_M * L["scale"], CYL_URDF_HALFLEN_M * L["scale"]

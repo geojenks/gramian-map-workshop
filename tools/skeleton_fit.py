@@ -4,7 +4,7 @@ angles to the measured joint centres (PIP, DIP and nail-end tip; the
 thumb's MCP, IP and tip) by damped least squares from several starts, and
 report the residual and which joints end at a range limit.
 
-    python tools/skeleton_fit.py --hand george_kp --leader tennis_new_cup_take3_handframe [--frames 40]
+    python tools/skeleton_fit.py --hand human1_kp --leader tennis_new_cup_take3_handframe [--frames 40]
 """
 import argparse
 import collections
