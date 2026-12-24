@@ -445,7 +445,7 @@ from the old leader stay as they are.
 | `w10_cup_physical_x0.3_a0.15_sl0.3t_n5__contactfix` | `w10_cup_physical_x0.3_a0.15_sl0.3t_n5` | as above | as above |
 | `tennis_new_cup_take3_derived__nframesfix` | `tennis_new_cup_take3_derived` | `n_frames` is the file's own count; out-of-date carried notes marked | `tools/fix_demo_leader_header.py` |
 | `tennis_new_cup_take3_handframe__nframesfix` | `tennis_new_cup_take3_handframe` | as above | as above |
-| `hold_<hand>__self__selfoverlapfix` (allegro, george_clip, george_kp, george_kp_wide, george_measured, george_measured_thumb, human_vc, human_vc_arch, human_vc_arch_prop, human_vc_prop, leap, shadow, wall_x3_ring) | `hold_<hand>__self` | the pose is searched again with the hand's overlap with itself in the score (`source.sphere_fit.self_overlap_m`); `source.curl_start` is null where the search started from the pose chosen without the term | `tools/make_hold_leader.py` (6 Nov; the l20 and l20_public leaders of the same name supersede nothing, they are those hands' first) |
+| `hold_<hand>__self__selfoverlapfix` (allegro, human1_clip, human1_kp, human1_kp_wide, human1_measured, human1_measured_thumb, human_vc, human_vc_arch, human_vc_arch_prop, human_vc_prop, leap, shadow, wall_x3_ring) | `hold_<hand>__self` | the pose is searched again with the hand's overlap with itself in the score (`source.sphere_fit.self_overlap_m`); `source.curl_start` is null where the search started from the pose chosen without the term | `tools/make_hold_leader.py` (6 Nov; the l20 and l20_public leaders of the same name supersede nothing, they are those hands' first) |
 
 **Why the w10 contact flags were wrong.** `tools/record_leader.py` took
 `contact` from the bridge's `stations.contact`. On the route these leaders

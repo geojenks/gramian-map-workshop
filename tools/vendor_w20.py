@@ -1,6 +1,7 @@
-"""Vendor the W20 readout's numpy-only core, verbatim, from Wave_manip.
+"""Vendor the W20 readout's numpy-only core, verbatim, from sim_project, our own
+simulation code, which is not public.
 
-    python tools/vendor_w20.py --wave-manip ../wave_manip
+    python tools/vendor_w20.py --sim-project ../sim_project
 
 Copies named top-level functions and constants BY SOURCE TEXT (ast source
 segments, never retyped) from
@@ -82,7 +83,7 @@ def render(spec, wm):
     head = (
         '"""VENDORED VERBATIM -- do not edit by hand; regenerate with\n'
         "tools/vendor_w20.py.\n\n"
-        f"Source: geojenks/Wave_manip {spec['src']}\n"
+        f"Source: sim_project (private) {spec['src']}\n"
         f"Source commit (last to touch the file): "
         f"{git_commit_for(wm, spec['src'])}\n"
         f"Source sha256: {sha256(src)}\n\n"
@@ -93,9 +94,9 @@ def render(spec, wm):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     a = ap.parse_args()
-    wm = os.path.abspath(a.wave_manip)
+    wm = os.path.abspath(a.sim_project)
     os.makedirs(VENDOR, exist_ok=True)
     for out, spec in SOURCES.items():
         p = os.path.join(VENDOR, out)

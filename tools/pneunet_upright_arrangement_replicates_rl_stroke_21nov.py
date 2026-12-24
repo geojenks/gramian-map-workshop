@@ -31,9 +31,10 @@ log's value for the cylinder); the duration of the simulated stroke; the
 thresholds that pick the section; the height of the mounts above the palm
 plate (drawn only).
 
-Run from the repository root with a Python that has mujoco (needs ffmpeg):
+Run from the repository root with a Python that has mujoco (needs ffmpeg, and
+sim_project, our own simulation code, which is not public):
 
-    python tools/pneunet_upright_arrangement_replicates_rl_stroke_21nov.py --wave-manip <Wave_manip folder>
+    python tools/pneunet_upright_arrangement_replicates_rl_stroke_21nov.py --sim-project <sim_project folder>
 
 Writes outputs/pneunet_upright_arrangement_replicates_rl_stroke_21nov/.
 """
@@ -522,7 +523,7 @@ def film(L, sec, fr, B, r, S, rec, R, half, base, what, azimuth):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", default=os.path.join(ROOT, "..", "ARIA", "Wave_manip"))
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--no-film", action="store_true")
     ap.add_argument("--azimuth", type=float, default=None, help="camera azimuth, deg (default: chosen from the fit)")
     ap.add_argument("--elevation", type=float, default=ELEVATION, help="camera elevation, deg")
@@ -531,7 +532,7 @@ def main():
     args = ap.parse_args()
     globals().update(ELEVATION=args.elevation, STILLS_ONLY=args.stills_only)
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(args.wave_manip, sub))
+        sys.path.insert(0, os.path.join(args.sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     os.makedirs(OUT, exist_ok=True)
     L = A.load_recording()
@@ -691,7 +692,7 @@ def main():
         mid = np.radians(az[i] + gaps[i] / 2)
         v = np.cos(mid) * fr["e1"] + np.sin(mid) * fr["e2"]      # from the axis out through that gap
         azimuth = args.azimuth if args.azimuth is not None else float(np.degrees(np.arctan2(-v[1], -v[0])))
-        S = A.recorded_scene(args.wave_manip, L, R, half)
+        S = A.recorded_scene(args.sim_project, L, R, half)
         rep += ["", f"Clips: three columns of {CW} x {CH}, same camera (azimuth {azimuth:.0f} deg, elevation {ELEVATION:.0f} deg, looking in through "
                 "the widest gap between the pneu-net fingers)."]
         for name, (B, r, what) in runs.items():

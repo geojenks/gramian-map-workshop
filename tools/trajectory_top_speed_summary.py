@@ -22,8 +22,8 @@ from trajectory_sweep import SETTINGS  # noqa: E402
 from trajectory_top_speed import setting_label  # noqa: E402
 
 # table labels for the measured human hands, as tools/trajectory_summary.py
-LABEL = {"george_clip": "human, clip skeleton", "george_kp": "human, measured",
-         "george_kp_wide": "human, measured, wide ranges", "george_measured_thumb": "human, measured thumb base"}
+LABEL = {"human1_clip": "human, clip skeleton", "human1_kp": "human, measured",
+         "human1_kp_wide": "human, measured, wide ranges", "human1_measured_thumb": "human, measured thumb base"}
 ORDER = [setting_label(r, l) for _, r, l in SETTINGS]
 
 

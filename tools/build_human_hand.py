@@ -1,6 +1,6 @@
 """A human-finger hand: four offset copies of the Valero-Cuevas 1998 index
 finger and a thumb made from the same finger with more abduction and an
-opposed base (George, 23 Oct: "the 4 fingers can be offset copies ... can we
+opposed base (ours, 23 Oct: "the 4 fingers can be offset copies ... can we
 get away with just increasing [the thumb's] abduction and offsetting its
 starting position?").
 
@@ -9,7 +9,7 @@ starting position?").
 
 --measured PATH builds a person's hand from measured joint-centre lengths
 (a hand_dimensions JSON from three-camera keypoints, e.g. data/hands/measured/
-george_right_2026-10-25.json): each segment its measured length (the last
+human1_right_2026-10-25.json): each segment its measured length (the last
 ends at the nail end, so the tip capsule stops there); knuckle positions a
 least-squares fit to the wrist-to-knuckle distances, the knuckle gaps and
 the palm width; the thumb base at its measured distance from the wrist, in a
@@ -21,14 +21,14 @@ assumed arch below).
 
 --thumb PATH [--thumb-clip CLIP] (with --measured) places the thumb's base
 and points its metacarpal from measured keypoints (a thumb_base JSON, e.g.
-data/hands/measured/george_right_thumb_base_2026-10-26.json; default clip
+data/hands/measured/human1_right_thumb_base_2026-10-26.json; default clip
 tennis_new_cup, the clip nearest the tennis-ball cup leader): the base offset
 from the index knuckle and the metacarpal direction of the held (gripping)
 frames. The thumb's curl direction stays ASSUMED (THUMB_CURL).
 
 --thumb-keypoints PATH (with --measured) takes the thumb's base, metacarpal
 and curl direction from the demonstrator's keypoints in the model frame
-(tools/demo_handframe.py writes data/hands/measured/george_thumb_from_keypoints.json):
+(tools/demo_handframe.py writes data/hands/measured/human1_thumb_from_keypoints.json):
 nothing about the thumb is then assumed but its joint ranges.
 
 --proportions gives each digit measured human proportions instead of copies
@@ -87,7 +87,7 @@ BK2010 = {"thumb": (21.67, None, 31.57, 46.22), "index": (15.82, 22.38, 39.78, 6
           "little": (15.96, 18.11, 32.74, 53.69)}
 
 
-# joint ranges for a measured hand (deg), widened 26 Oct to what George's
+# joint ranges for a measured hand (deg), widened 26 Oct to what our own
 # tennis-ball cup uses (tools/skeleton_fit.py with the limits removed: thumb
 # MCP to -10, index PIP to -5, ring DIP to -7) plus a margin: hyperextension
 # allowed. None = the index model's (tools/vc_finger_mujoco.RANGE_DEG).
@@ -235,7 +235,7 @@ def build(column, arch=False, proportions=False, measured=None, thumb=None, wide
                                                             thumb[2].get("curl") if thumb and len(thumb) > 2 else None)),
                              THUMB_ABD_DEG, L, r, tip_at_end=True,
                              ranges=RANGE_MEASURED_DEG["thumb"] if wide else None)
-        # the palm as the skeleton has it (26 Oct, George: "why does the model
+        # the palm as the skeleton has it (26 Oct, ours: "why does the model
         # hand have a big block for a palm instead of the skeleton structure"):
         # a capsule from the wrist to each knuckle and a bar across the
         # knuckles, PALM_RADIUS_M thick (ASSUMED)

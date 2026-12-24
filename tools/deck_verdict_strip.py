@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = sys.argv[1]
 INK="#1f2933"; MUTE="#6b7682"
 COL={"green":"#2e9e5b","amber":"#e0a100","red":"#d1453b"}
-rows=[("Our measured hand, on our own demo","follow_george_measured_thumb__tennis_new_cup_take3_derived__tan.json"),
-      ("Our measured hand, simulated cup","follow_george_measured_thumb__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__respaced__side_tan.json"),
+rows=[("Our measured hand, on our own demo","follow_human1_measured_thumb__tennis_new_cup_take3_derived__tan.json"),
+      ("Our measured hand, simulated cup","follow_human1_measured_thumb__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__respaced__side_tan.json"),
       ("Literature-proportioned hand, simulated cup","follow_human_vc_arch_prop__w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__respaced__side_tan.json"),
 ]
 plt.rcParams.update({"font.family":"DejaVu Sans"})

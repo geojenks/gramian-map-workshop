@@ -32,8 +32,9 @@ here.
 
 Run from the repository root:
     python tools/two_pneunet_fingers_turn_cylinder_on_axle_clip_22nov.py \
-        --wave-manip <path to Wave_manip> --gramian-map <path to gramian_map> \
+        --sim-project <path to sim_project> --gramian-map <path to gramian_map> \
         --run-folder outputs/<folder written by the axle tool> [--key two_inputs_main]
+(sim_project is our own simulation code, which is not public.)
 Writes clip_<key>[_tag].mp4, three stills and a short report into the run
 folder (new names only; refuses to overwrite: use --tag). --stills-only
 writes the three stills and no clip.
@@ -64,7 +65,7 @@ C0, NB = 13, 11                           # layout of the saved frames (see the 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--run-folder", required=True)
     ap.add_argument("--key", default="two_inputs_main")
@@ -78,7 +79,7 @@ def main():
     ap.add_argument("--stills-only", action="store_true")
     args = ap.parse_args()
     from PIL import Image, ImageDraw, ImageFont
-    W = HM.setup(args.wave_manip, args.gramian_map)
+    W = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, sh = W["L"], W["R"], W["half"], W["sh"]
     s0, s1 = W["s0"], W["s1"]
     t = L["t"]
@@ -107,7 +108,7 @@ def main():
     cam = mj.MjvCamera()
     cam.lookat[:] = L["op"][s0:s1 + 1].mean(0) + [0, 0, 0.45 * (plate - L["op"][s0][2])]
     cam.distance, cam.azimuth, cam.elevation = args.distance, args.azimuth, args.elevation
-    S = A.recorded_scene(args.wave_manip, L, R, half)
+    S = A.recorded_scene(args.sim_project, L, R, half)
     S["m"].vis.global_.offwidth, S["m"].vis.global_.offheight = CW, CH
     dS = mj.MjData(S["m"])
     renS = mj.Renderer(S["m"], CH, CW)

@@ -28,8 +28,8 @@ def out_path(name):
 
 
 def human_tennis():
-    return [out_path(f"follow_{h}__{TENNIS}.json") for h in ("george_clip", "george_kp", "george_kp_wide")] + \
-           [out_path("follow_george_measured_thumb__tennis_new_cup_take3_derived__tan.json")]
+    return [out_path(f"follow_{h}__{TENNIS}.json") for h in ("human1_clip", "human1_kp", "human1_kp_wide")] + \
+           [out_path("follow_human1_measured_thumb__tennis_new_cup_take3_derived__tan.json")]
 
 
 def dense_files():

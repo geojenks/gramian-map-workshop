@@ -128,7 +128,8 @@ class Page(unittest.TestCase):
     def test_no_names_no_machine_paths_no_outside_scripts(self):
         text = re.sub(r'data:image/png;base64,[A-Za-z0-9+/=]+', "", self.page)
         self.assertNotIn("Users", text)
-        self.assertNotIn("george", text.lower())
+        self.assertNotIn("human1", text.lower())             # the hands measured from one person: their keys
+        self.assertNotRegex(text.lower(), "person('|&#x27;)s right hand")   # and their names
         for word in ("dynamic", "first of its kind"):
             self.assertNotIn(word, text.lower())
         self.assertNotIn("<script src", self.page)

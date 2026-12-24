@@ -5,7 +5,7 @@ station is, whether it touches, and the force it puts on the object. A hand
 follows it if its fingers can be at those contacts, pad facing the object,
 and supply those forces.
 
-Choices, stated up front (George, 21 Oct: "yes that's good"):
+Choices, stated up front (ours, 21 Oct: "yes that's good"):
   placement   the leader (object and stations) is placed relative to the hand
               by a search over position and orientation that best lets the
               fingers reach the stations they serve
@@ -14,7 +14,7 @@ Choices, stated up front (George, 21 Oct: "yes that's good"):
               finger must have their load carried by the others
   contact     (the thumb: its last phalanx only, 26 Oct)
               anywhere on the last or middle phalanx except the nail (back)
-              half: the pad and both sides (George 23 Oct: "a lot of human
+              half: the pad and both sides (ours, 23 Oct: "a lot of human
               grasping is done with the side of the finger"; middle phalanx
               on by default since 22 Oct). "Palm side" is the side the
               fingertip moves toward when the finger curls; points up to
@@ -29,7 +29,7 @@ Choices, stated up front (George, 21 Oct: "yes that's good"):
               are not checked
   object      the leader's own, not rescaled
   spacing     the stations keep the leader's angles round the ring, unless
-              respace=True (George 23 Oct, "be kind to the robot hands"):
+              respace=True (ours, 23 Oct, "be kind to the robot hands"):
               then each station's whole path is turned about the vertical
               through the object by up to RESPACE_DEG, chosen with the
               placement. The respaced gait is not simulated: the object's
@@ -246,7 +246,7 @@ SIDE_GREEN_DEG, i.e. anywhere but the nail half, amber to SIDE_AMBER_DEG).
 This replaces the pre-chosen pad points, which made a tilted finger cut into
 the object.
 
-Penetration (26 Oct, George: "the fingers go inside the ball ... that is of
+Penetration (26 Oct, ours: "the fingers go inside the ball ... that is of
 course non-physical"): no part of a touching finger, nor the palm, may sit
 inside the object beyond what the task allows. Fingers are not checked
 against each other, and lifted fingers are not posed.
@@ -342,7 +342,7 @@ derived tennis leader) is the direction gravity acts in; as the hold
 leaders' string "9.81 m/s^2 along [v] (the direction of the stations' net
 force...)", v is the net contact force, which the object's weight
 balances, so gravity acts along -v; a leader with no gravity entry (the
-wave-manipulation leaders) is taken to have gravity along -z in its own
+authored wave leaders) is taken to have gravity along -z in its own
 frame. Each case is checked against the leader's own forces: the mean over
 frames of the stations' net force should be m g against gravity; the
 settings carry that check (its size as a share of m g, and the cosine
@@ -463,19 +463,19 @@ RESID_TOL = 0.05           # proposed: amber may leave this share of the
                            # acceleration of the object), as a fraction of its norm
 IK_DAMP = 1e-4
 RESPACE_DEG = 20.0         # proposed: how far a station may be moved round the ring
-PEN_GREEN_M = 0.003        # before 28 Oct: a pad may compress this far into the object (George 26 Oct, from his index: p90 ~6 mm)
-PEN_AMBER_M = 0.006        # before 28 Oct: "close" (George 26 Oct). follow() no longer reads
+PEN_GREEN_M = 0.003        # before 28 Oct: a pad may compress this far into the object (ours, 26 Oct, from a person's index: p90 ~6 mm)
+PEN_AMBER_M = 0.006        # before 28 Oct: "close" (ours, 26 Oct). follow() no longer reads
                            # either; the task's allowance replaces them. The pad-point IK
                            # (FingerIK.solve and .best, which follow() no longer calls) and
                            # tools/feasibility_probe.py still use them
-OVERLAP_ALLOWED_M = 0.003  # allowed overlap at a contact when the task states none (George 28 Oct, issue 22)
+OVERLAP_ALLOWED_M = 0.003  # allowed overlap at a contact when the task states none (ours, 28 Oct, issue 22)
 PUSH_CLEAR = (0.2, 0.0)    # IK push-out, first try: on a part deeper than 0.2 of its allowance,
                            # back to 0 (keeps clear of the bound; as before 28 Oct)
 PUSH_USE = (1.0, 1.0)      # second try, where the first is not green: only beyond the
                            # allowance, back to it (None: no second try, as before 28 Oct)
 PEN_WEIGHT = 1.0           # IK weight of the push-out row (as position)
 TOUCH_TOL_M = 0.002        # a finger this close to the object still counts as touching it
-SIDE_GREEN_DEG = 90.0      # tangent contact: anywhere but the nail half (George 23 Oct)
+SIDE_GREEN_DEG = 90.0      # tangent contact: anywhere but the nail half (ours, 23 Oct)
 SIDE_AMBER_DEG = 120.0     # proposed: onto the edge of the nail half
 SIDE_WEIGHT_M = 0.005      # soft IK preference for the pad over the side (m per rad)
 UNACT_TOL = 0.05           # unbalanced joint torque allowed, share of |J^T f|
@@ -905,7 +905,7 @@ class FingerIK:
         if hasattr(self, "_proxy") and self._proxy[0] == middle:
             return self._proxy[1]
         m = self.hand.model
-        # the thumb touches with its distal pad only (George 26 Oct: "a HUGE
+        # the thumb touches with its distal pad only (ours, 26 Oct: "a HUGE
         # amount of the force in a real hand comes from the mobility of the
         # thumb which should be in contact with its pad"); its middle link is
         # the segment behind the knuckle

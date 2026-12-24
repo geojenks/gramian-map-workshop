@@ -3,7 +3,7 @@
     python tools/trajectory_box_check.py HAND RATE [K]
 
 HAND picks one of the dense cases in tools/trajectory_sweep.py (for
-example l20, george_kp); RATE is the rate limit per second. In the chain
+example l20, human1_kp); RATE is the rate limit per second. In the chain
 the box rows sit inside the residual, so a solve may leave its box and
 pay for it from the L1 budget, while a run's link rows are hard. For every
 chain solve at scale 1 that holds and has a box, this prints the budget,

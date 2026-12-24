@@ -47,15 +47,15 @@
   437
  ],
  "notes": [
-  "contact = George's ruled contacts (25 Oct): break = lift above resting level or return sweep",
+  "contact = our ruled contacts (25 Oct): break = lift above resting level or return sweep",
   "station_pos = pad point: tip joint moved toward the ball centre by the provisional pad offset [8.1, 8.9, 8.7, 9.2, 4.9] mm (thumb..little); null when the tip has no three-camera position",
   "contact_point = ball centre + radius x unit(tip - centre); contact_normal = into the ball",
   "obj_quat (w,x,y,z): ball orientation relative to the first frame, chained from ink-mark flow",
   "force_on_object_N: null, no force measured",
-  "retimed: every frame's t divided by 0.7641 (the top speed tools/trajectory_top_speed.py found for the george_kp hand at rate3); poses, contacts and forces unchanged, so the object's own inertia is not re-derived"
+  "retimed: every frame's t divided by 0.7641 (the top speed tools/trajectory_top_speed.py found for the human1_kp hand at rate3); poses, contacts and forces unchanged, so the object's own inertia is not re-derived"
  ],
  "id": "tennis_new_cup_take3_handframe__x0.7641__inertia",
- "kind": "human demonstration, three-camera keypoints (Wave_manip human_demo)",
+ "kind": "human demonstration, three-camera keypoints (sim_project human_demo)",
  "derivation": {
   "script": "tools/import_demo_leader.py",
   "source_rev": "243637ddfbaa699231f0df664b7f23232a6cac75",
@@ -276267,9 +276267,9 @@
  ],
  "retimed_from": {
   "path": "data/leaders/tennis_new_cup_take3_handframe.json",
-  "sha256": "141fcd6b0b5ee8f31ed0b5c7d7cf7c851044af3d5e3401a0b8d1a07dc202ac26",
+  "sha256": "c1534d31b1a9e6a43524090692c872dbc55d91331acfbd6c6a2a732b9253b3b8",
   "speed": 0.76409912109375,
-  "hand": "george_kp",
+  "hand": "human1_kp",
   "setting": "rate3",
   "inertia": true,
   "tool": "tools/trajectory_top_speed.py",

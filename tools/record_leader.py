@@ -1,13 +1,14 @@
-"""Record a Wave_manip preset as a leader file (data/leaders/<name>.json).
+"""Record a preset of sim_project, our own simulation code, which is not public,
+as a leader file (data/leaders/<name>.json).
 
-    python tools/record_leader.py --wave-manip ../wave_manip \
+    python tools/record_leader.py --sim-project ../sim_project \
         --preset w12c_cup_analytic_lock --duration 7
 
-Runs the preset headless on Wave_manip's canonical bridge (unified_v6,
+Runs the preset headless on sim_project's canonical bridge (unified_v6,
 loaded through its own regression harness's `fresh_bridge`, read-only) and
 logs, every control tick: the object's pose, each station's position, whether
 it is in contact, and the contact force it puts on the object (from MuJoCo's
-contacts between the station geoms and the object). Needs Wave_manip, its
+contacts between the station geoms and the object). Needs sim_project, its
 sim/ submodule and mujoco.
 
 A leader file is the general format: any source that can say where the
@@ -49,7 +50,7 @@ def load(path, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--preset", required=True)
     ap.add_argument("--duration", type=float, default=7.0)
     ap.add_argument("--speed-scale", type=float, default=1.0,
@@ -59,9 +60,9 @@ def main():
                     help="override each wave's stroke amplitude (wave.amp, "
                          "manifold units; 0.15 is the standard 15 mm)")
     ap.add_argument("--soft-landing", type=float, default=None,
-                    help="Wave_manip's softLanding fraction for every cup wave "
+                    help="sim_project's softLanding fraction for every cup wave "
                          "(the share of the break given to a velocity-matched "
-                         "touchdown; needs Wave_manip with soft landing)")
+                         "touchdown; needs sim_project with soft landing)")
     ap.add_argument("--takeoff", action="store_true",
                     help="with --soft-landing: smooth the lift-off as well")
     ap.add_argument("--ball-radius", type=float, default=None,
@@ -83,11 +84,11 @@ def main():
                          "a contact between the station and the ball, written "
                          "as <id>__contactfix")
     ap.add_argument("--source-commit", default=None,
-                    help="the Wave_manip commit to record when --wave-manip "
+                    help="the sim_project commit to record when --sim-project "
                          "is not a git checkout (e.g. a git archive of it)")
     a = ap.parse_args()
     import mujoco
-    wm = os.path.abspath(a.wave_manip)
+    wm = os.path.abspath(a.sim_project)
     cwd = os.getcwd()
     os.chdir(wm)
     rr = load(os.path.join(wm, "experiment_log", "scripts", "run_regression.py"),
@@ -246,8 +247,8 @@ def main():
         "id": lid,
         "name": preset.get("title", a.preset) + (
             "" if a.speed_scale == 1.0 else f" -- slowed x{a.speed_scale:g}"),
-        "kind": "authored wave (Wave_manip unified_v6 preset)",
-        "source": {"repo": "geojenks/Wave_manip", "commit": head,
+        "kind": "authored wave (sim_project unified_v6 preset)",
+        "source": {"repo": "sim_project (private)", "commit": head,
                    "preset": os.path.relpath(ppath, wm).replace(os.sep, "/"),
                    "preset_sha256": psha,
                    "recorder": "tools/record_leader.py",

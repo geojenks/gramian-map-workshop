@@ -72,8 +72,9 @@ MEASURES, fixed here before the first run:
 
 Run from the repository root (needs mujoco, ffmpeg):
 
-    python tools/two_pneunet_fingers_follow_rl_gait_clip_21nov.py --wave-manip <Wave_manip> --gramian-map <gramian_map>
+    python tools/two_pneunet_fingers_follow_rl_gait_clip_21nov.py --sim-project <sim_project> --gramian-map <gramian_map>
 
+(sim_project is our own simulation code, which is not public.)
 Writes outputs/two_pneunet_fingers_follow_rl_gait_clip_21nov/.
 
 Option --bodies-clear (added later on 21 Nov, after the first clips showed the
@@ -654,7 +655,7 @@ RADIUS = None
 def main():
     global RADIUS, OUT, REACH, FINGER
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--no-film", action="store_true")
     ap.add_argument("--bodies-clear", action="store_true",
@@ -663,7 +664,7 @@ def main():
     ap.add_argument("--elevation", type=float, default=-25.0)
     args = ap.parse_args()
     for sub in ("a3h_sandbox", os.path.join("experiment_log", "scripts")):
-        sys.path.insert(0, os.path.join(args.wave_manip, sub))
+        sys.path.insert(0, os.path.join(args.sim_project, sub))
     from w16s1_hora_scout import CYL_URDF_HALFLEN_M, CYL_URDF_RADIUS_M
     tab = RC.tip_table(args.gramian_map)
     if args.bodies_clear:
@@ -799,7 +800,7 @@ def main():
         if sk == "main" and support == "weight_carried":
             kept[name] = (B, r, plans)
     if not args.no_film:
-        S = A.recorded_scene(args.wave_manip, L, R, half)
+        S = A.recorded_scene(args.sim_project, L, R, half)
         n0 = len(rep)
         rep += [f"Clips: three columns of {CW} x {CH}, same camera (azimuth {args.azimuth:.0f} deg, elevation {args.elevation:.0f} deg). "
                 f"Main stiffness, weight carried."]

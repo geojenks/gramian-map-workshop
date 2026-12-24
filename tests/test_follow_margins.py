@@ -20,7 +20,7 @@ try:
 except ImportError:
     mujoco = None
 
-HAND = "george_measured_thumb"
+HAND = "human1_measured_thumb"
 LID = f"hold_{HAND}__self__selfoverlapfix"
 STORED = os.path.join(ROOT, "outputs", f"follow_{HAND}__{LID}__fixed.json")
 

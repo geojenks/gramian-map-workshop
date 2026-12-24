@@ -11,11 +11,11 @@ Columns: fewest contacts touching at once | mean touching | % of time nothing to
 
 Banked turning records
 w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n4__contactfix   2    3.0   0.0     386.1      0.0   26    39.2    39.2    41.0     2.4   -51.7   2   0.06
-    authored wave (Wave_manip unified_v6 preset); object radius 33.5 mm; 4 stations; record 9.5 s; rotation off the turning axis 8.9% of the turn
+    authored wave (sim_project unified_v6 preset); object radius 33.5 mm; 4 stations; record 9.5 s; rotation off the turning axis 8.9% of the turn
 w10_cup_physical_x0.3_a0.0915_sl0.3t_R33.5_n5__contactfix   2    3.5   0.0     387.2      0.0   69    16.2    16.2    16.9     4.7   -51.8   2   0.28
-    authored wave (Wave_manip unified_v6 preset); object radius 33.5 mm; 5 stations; record 9.5 s; rotation off the turning axis 8.1% of the turn
+    authored wave (sim_project unified_v6 preset); object radius 33.5 mm; 5 stations; record 9.5 s; rotation off the turning axis 8.1% of the turn
 tennis_new_cup_take3_derived__nframesfix                    1    3.4   0.0    4876.5      0.0  274    49.7    49.7    35.8    15.6   -11.9   1   0.37
-    human demonstration, three-camera keypoints (Wave_manip human_demo); object radius 36.9 mm; 5 stations; record 33.7 s; rotation off the turning axis 53.3% of the turn
+    human demonstration, three-camera keypoints (sim_project human_demo); object radius 36.9 mm; 5 stations; record 33.7 s; rotation off the turning axis 53.3% of the turn
 
 Hanging three-finger gripper (two pressure cycles each)
 wall_0.0020m_tips_level_turned_+60deg                       0    2.4  19.8      -5.9     -3.0   12     0.3    29.4    20.4    10.9     2.5   0   0.36

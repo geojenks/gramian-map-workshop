@@ -47,7 +47,7 @@
   437
  ],
  "notes": [
-  "contact = George's ruled contacts (25 Oct): break = lift above resting level or return sweep",
+  "contact = our ruled contacts (25 Oct): break = lift above resting level or return sweep",
   "station_pos = pad point: tip joint moved toward the ball centre by the provisional pad offset [8.1, 8.9, 8.7, 9.2, 4.9] mm (thumb..little); null when the tip has no three-camera position",
   "OUT OF DATE in this file: 1955 of 4181 contact points lie more than 0.5 mm from the point this note describes. Here contact_point is re-made from the hand skeleton (tools/demo_handframe.py): the point on the ball nearest the digit's finger segments or its pad point. contact_normal is still into the ball. Carried from the source: contact_point = ball centre + radius x unit(tip - centre); contact_normal = into the ball",
   "OUT OF DATE in this file: obj_quat is null in every frame. Carried from the source: obj_quat (w,x,y,z): ball orientation relative to the first frame, chained from ink-mark flow",
@@ -55,7 +55,7 @@
   "Copy of tennis_new_cup_take3_handframe with n_frames set to this file's frame count (n_frames_source is the source recording's), and 3 of the carried notes marked out of date; every other field unchanged. n_held_frames_without_ball_centre_dropped and n_frames_without_tip_per_station count frames of the source recording, not of this file."
  ],
  "id": "tennis_new_cup_take3_handframe__nframesfix__position_only",
- "kind": "human demonstration, three-camera keypoints (Wave_manip human_demo)",
+ "kind": "human demonstration, three-camera keypoints (sim_project human_demo)",
  "derivation": {
   "script": "tools/import_demo_leader.py",
   "source_rev": "243637ddfbaa699231f0df664b7f23232a6cac75",
@@ -276269,7 +276269,7 @@
  "supersedes": "tennis_new_cup_take3_handframe",
  "copied_from": {
   "file": "data/leaders/tennis_new_cup_take3_handframe.json",
-  "sha256": "141fcd6b0b5ee8f31ed0b5c7d7cf7c851044af3d5e3401a0b8d1a07dc202ac26",
+  "sha256": "c1534d31b1a9e6a43524090692c872dbc55d91331acfbd6c6a2a732b9253b3b8",
   "tool": "tools/fix_demo_leader_header.py",
   "workshop_commit": "d4840e199ffe71e3a0dc4ac2537df974c66a0fe3"
  },

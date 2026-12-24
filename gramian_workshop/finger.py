@@ -1,6 +1,7 @@
 """A soft finger from a gramian_map record (W20 step 6, registered model).
 
-Registration: Wave_manip experiment_log/2026-10-21_w20s6_soft_finger_registration.md
+Registration: sim_project (our own simulation code, which is not public),
+experiment_log/2026-10-21_w20s6_soft_finger_registration.md
 section 3. A record is read, never edited. Every vector here is in the
 record's canonical mounting frame (X = base -> tip, dominant small-signal
 transverse output along +Y) until a mount rotates it into the world.

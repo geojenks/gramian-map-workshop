@@ -7,11 +7,11 @@ Written by `tools/hold_pose_self_overlap.py` at 51793c7dbf1d854a54497f294bd610ea
 | hand | stored verdict | colliding geoms | model's contact excludes | pairs at rest (deepest) | pairs at generator pose (deepest; not at rest) | pairs at follow pose, first frame (deepest; not at rest) | of those, finger against another finger (deepest) |
 |---|---|---|---|---|---|---|---|
 | allegro | green | 21 | 5 | 0 (0.0) | 1 (15.7; 1 new, 15.7) | 1 (17.5; 1 new, 17.5) | 1 (17.5) |
-| george_clip | green | 23 | 0 | 5 (19.2) | 9 (19.2; 4 new, 1.4) | 8 (19.2; 3 new, 1.4) | 3 (1.4) |
-| george_kp | green | 16 | 0 | 3 (9.9) | 6 (9.9; 3 new, 1.4) | 3 (9.9; 0 new, 0.0) | 0 (0.0) |
-| george_kp_wide | green | 22 | 0 | 4 (19.2) | 9 (19.2; 5 new, 4.3) | 13 (19.2; 9 new, 3.7) | 9 (3.7) |
-| george_measured | green | 16 | 0 | 4 (9.9) | 8 (9.9; 4 new, 1.2) | 4 (9.9; 0 new, 0.0) | 0 (0.0) |
-| george_measured_thumb | green | 16 | 0 | 3 (9.9) | 7 (9.9; 4 new, 1.2) | 4 (9.9; 1 new, 0.4) | 1 (0.4) |
+| human1_clip | green | 23 | 0 | 5 (19.2) | 9 (19.2; 4 new, 1.4) | 8 (19.2; 3 new, 1.4) | 3 (1.4) |
+| human1_kp | green | 16 | 0 | 3 (9.9) | 6 (9.9; 3 new, 1.4) | 3 (9.9; 0 new, 0.0) | 0 (0.0) |
+| human1_kp_wide | green | 22 | 0 | 4 (19.2) | 9 (19.2; 5 new, 4.3) | 13 (19.2; 9 new, 3.7) | 9 (3.7) |
+| human1_measured | green | 16 | 0 | 4 (9.9) | 8 (9.9; 4 new, 1.2) | 4 (9.9; 0 new, 0.0) | 0 (0.0) |
+| human1_measured_thumb | green | 16 | 0 | 3 (9.9) | 7 (9.9; 4 new, 1.2) | 4 (9.9; 1 new, 0.4) | 1 (0.4) |
 | human_vc | green | 16 | 0 | 5 (9.0) | 5 (9.0; 0 new, 0.0) | 7 (9.0; 2 new, 4.2) | 2 (4.2) |
 | human_vc_arch | green | 16 | 0 | 5 (9.0) | 19 (9.0; 14 new, 4.4) | 17 (9.0; 12 new, 8.0) | 12 (8.0) |
 | human_vc_arch_prop | green | 16 | 0 | 5 (9.0) | 13 (9.0; 8 new, 6.7) | 12 (9.0; 7 new, 8.5) | 7 (8.5) |
@@ -27,11 +27,11 @@ Each finger's depth into the ball, recomputed at the pose set here with the chec
 | hand | frames | largest difference from the stored depths | largest link shift in the whole-hand pose |
 |---|---|---|---|
 | allegro | 2 | 0 | 0 |
-| george_clip | 2 | 0 | 0 |
-| george_kp | 2 | 0 | 0 |
-| george_kp_wide | 2 | 0 | 0 |
-| george_measured | 2 | 0 | 0 |
-| george_measured_thumb | 2 | 0 | 0 |
+| human1_clip | 2 | 0 | 0 |
+| human1_kp | 2 | 0 | 0 |
+| human1_kp_wide | 2 | 0 | 0 |
+| human1_measured | 2 | 0 | 0 |
+| human1_measured_thumb | 2 | 0 | 0 |
 | human_vc | 2 | 0 | 0 |
 | human_vc_arch | 2 | 0 | 0 |
 | human_vc_arch_prop | 2 | 0 | 0 |
@@ -49,35 +49,35 @@ Each finger's depth into the ball, recomputed at the pose set here with the chec
 - follow pose, frame 0: ff_tip / th_tip 17.5 (contact points 5.1 apart, radii sum 24.0)
 - follow pose, frame 1: ff_tip / th_tip 17.5 (contact points 5.1 apart, radii sum 24.0)
 
-**george_clip** (green)
+**human1_clip** (green)
 
 - rest: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / thumb_prox 18.1 (rest too); palm / little_prox 14.9 (rest too)
 - generator pose: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / thumb_prox 18.1 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_mid 1.4; middle_distal / ring_distal 1.4; middle_mid / ring_mid 0.8
 - follow pose, frame 0: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / thumb_prox 18.1 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_distal 1.4 (contact points 13.5 apart, radii sum 17.9)
 - follow pose, frame 1: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / thumb_prox 18.1 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_distal 1.4 (contact points 13.5 apart, radii sum 17.9)
 
-**george_kp** (green)
+**human1_kp** (green)
 
 - rest: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too)
 - generator pose: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); middle_mid / ring_mid 1.4; middle_prox / ring_mid 1.1; middle_prox / ring_prox 0.9
 - follow pose, frame 0: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too)
 - follow pose, frame 1: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too)
 
-**george_kp_wide** (green)
+**human1_kp_wide** (green)
 
 - rest: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / little_prox 14.9 (rest too)
 - generator pose: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_distal 4.3; middle_mid / ring_mid 1.7; middle_distal / ring_mid 1.3; middle_mid / ring_distal 1.2
 - follow pose, frame 0: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_distal 3.7 (contact points 10.9 apart, radii sum 17.9); middle_mid / ring_mid 2.6; middle_mid / ring_distal 2.1; ring_prox / little_mid 1.8; ring_mid / little_mid 1.7; middle_distal / ring_mid 1.5; ring_mid / little_distal 1.2; ring_prox / little_distal 1.2
 - follow pose, frame 1: palm / ring_prox 19.2 (rest too); palm / index_prox 18.9 (rest too); palm / middle_prox 18.7 (rest too); palm / little_prox 14.9 (rest too); middle_distal / ring_distal 3.7 (contact points 10.9 apart, radii sum 17.9); middle_mid / ring_mid 2.6; middle_mid / ring_distal 2.1; ring_prox / little_mid 1.8; ring_mid / little_mid 1.7; middle_distal / ring_mid 1.5; ring_mid / little_distal 1.2; ring_prox / little_distal 1.2
 
-**george_measured** (green)
+**human1_measured** (green)
 
 - rest: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); palm / thumb_prox 1.1 (rest too)
 - generator pose: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); middle_distal / ring_mid 1.2; palm / thumb_prox 1.1 (rest too); middle_mid / ring_mid 0.9; middle_distal / ring_distal 0.8
 - follow pose, frame 0: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); palm / thumb_prox 1.1 (rest too)
 - follow pose, frame 1: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); palm / thumb_prox 1.1 (rest too)
 
-**george_measured_thumb** (green)
+**human1_measured_thumb** (green)
 
 - rest: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too)
 - generator pose: palm / index_prox 9.9 (rest too); palm / ring_prox 6.2 (rest too); palm / middle_prox 2.2 (rest too); middle_distal / ring_mid 1.2; middle_mid / ring_mid 0.9; middle_distal / ring_distal 0.8

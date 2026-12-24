@@ -196,7 +196,7 @@ class StoredHolds(unittest.TestCase):
     def test_the_verdict_takes_no_account_of_it(self):
         # with the measure replaced by a made-up overlap of a metre, every
         # other key of the result is the same (a hand that runs in seconds)
-        key = "george_clip"
+        key = "human1_clip"
         _, r = self._run(key)
         self.assertTrue(r["frames"][0]["self_overlap"]["pairs"])     # the real measure saw something
         real = fo.self_overlap

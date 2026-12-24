@@ -1,6 +1,7 @@
 """Can these contacts carry this demand, and if not, why (W20 step 6).
 
-Registration: Wave_manip experiment_log/2026-10-21_w20s6_soft_finger_registration.md
+Registration: sim_project (our own simulation code, which is not public),
+experiment_log/2026-10-21_w20s6_soft_finger_registration.md
 section 5. Every test is the vendored W20 core (vendor/capability_core.py),
 called unchanged; this module only builds its inputs.
 

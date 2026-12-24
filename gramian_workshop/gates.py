@@ -1,10 +1,10 @@
 """Gates V0-V5 (registration section 6). Run before reading any number:
 
-    python -m gramian_workshop.gates [--wave-manip ../wave_manip]
+    python -m gramian_workshop.gates [--sim-project ../sim_project]
 
 Writes outputs/gates.json. V0's source comparison and V5's export check
-need a Wave_manip checkout; without one they are reported as skipped, not
-passed.
+need a checkout of sim_project, our own simulation code, which is not public;
+without one they are reported as skipped, not passed.
 """
 import argparse
 import hashlib
@@ -48,7 +48,7 @@ def random_contacts(rng, n):
 def v0(wm):
     out = {"text": None, "behaviour": None}
     if wm is None:
-        out["skipped"] = "no --wave-manip checkout given"
+        out["skipped"] = "no --sim-project checkout given"
         return out
     vend = _load("_vendor_w20", os.path.join(ROOT, "tools", "vendor_w20.py"))
     text_ok = {}
@@ -242,13 +242,13 @@ def v5(wm):
                 bad.append(rid)
     out = {"records": len(man["records"]), "sha_mismatch": bad}
     if wm is None:
-        out["export"] = "skipped: no --wave-manip checkout given"
+        out["export"] = "skipped: no --sim-project checkout given"
         out["pass"] = not bad
         return out
     exp = _load("_export_tasks", os.path.join(ROOT, "tools", "export_tasks.py"))
     with tempfile.TemporaryDirectory() as td:
         exp.OUT = td
-        argv, sys.argv = sys.argv, ["export_tasks.py", "--wave-manip", wm]
+        argv, sys.argv = sys.argv, ["export_tasks.py", "--sim-project", wm]
         try:
             exp.main()
         finally:
@@ -265,11 +265,11 @@ def v5(wm):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", default=None)
+    ap.add_argument("--sim-project", default=None)
     ap.add_argument("--out", default=os.path.join(ROOT, "outputs",
                                                   "gates.json"))
     a = ap.parse_args()
-    wm = None if a.wave_manip is None else os.path.abspath(a.wave_manip)
+    wm = None if a.sim_project is None else os.path.abspath(a.sim_project)
     task = load_task("cup_hold")
     g = {"V0": v0(wm), "V1": v1(), "V2": v2(task)}
     g["V3"], g["V4"] = v3_v4(task)

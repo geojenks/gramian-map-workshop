@@ -1,0 +1,20 @@
+{
+ "source": "data/hands/measured/human1_tennis_new_cup_take3_keypoints.json",
+ "frames": 1195,
+ "frame": "model hand frame",
+ "cmc_m": [
+  0.02813,
+  0.03521,
+  0.01821
+ ],
+ "metacarpal_dir": [
+  -0.0061,
+  0.7673,
+  0.6412
+ ],
+ "curl_dir": [
+  -0.0244,
+  0.6409,
+  -0.7672
+ ]
+}

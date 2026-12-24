@@ -29,8 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:]]
 TABLE = "--table" in args
 # table labels for the measured human hands (the ids are in gramian_workshop/hands.py)
-LABEL = {"george_clip": "human, clip skeleton", "george_kp": "human, measured",
-         "george_kp_wide": "human, measured, wide ranges", "george_measured_thumb": "human, measured thumb base"}
+LABEL = {"human1_clip": "human, clip skeleton", "human1_kp": "human, measured",
+         "human1_kp_wide": "human, measured, wide ranges", "human1_measured_thumb": "human, measured thumb base"}
 B = None
 if "--nnls" in args:
     B = args[args.index("--nnls") + 1]

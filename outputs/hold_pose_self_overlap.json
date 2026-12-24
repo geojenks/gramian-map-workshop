@@ -164,9 +164,9 @@
    ]
   },
   {
-   "hand": "george_clip",
-   "result": "outputs/follow_george_clip__hold_george_clip__self__fixed.json",
-   "leader": "data/leaders/hold_george_clip__self.json",
+   "hand": "human1_clip",
+   "result": "outputs/follow_human1_clip__hold_human1_clip__self__fixed.json",
+   "leader": "data/leaders/hold_human1_clip__self.json",
    "leader_commit": "b1d725c6649499d93b87869b56ffce382cccf580-dirty",
    "radius_m": 0.03,
    "verdicts": [
@@ -693,9 +693,9 @@
    ]
   },
   {
-   "hand": "george_kp",
-   "result": "outputs/follow_george_kp__hold_george_kp__self__fixed.json",
-   "leader": "data/leaders/hold_george_kp__self.json",
+   "hand": "human1_kp",
+   "result": "outputs/follow_human1_kp__hold_human1_kp__self__fixed.json",
+   "leader": "data/leaders/hold_human1_kp__self.json",
    "leader_commit": "b1d725c6649499d93b87869b56ffce382cccf580-dirty",
    "radius_m": 0.03,
    "verdicts": [
@@ -1023,9 +1023,9 @@
    ]
   },
   {
-   "hand": "george_kp_wide",
-   "result": "outputs/follow_george_kp_wide__hold_george_kp_wide__self__fixed.json",
-   "leader": "data/leaders/hold_george_kp_wide__self.json",
+   "hand": "human1_kp_wide",
+   "result": "outputs/follow_human1_kp_wide__hold_human1_kp_wide__self__fixed.json",
+   "leader": "data/leaders/hold_human1_kp_wide__self.json",
    "leader_commit": "b1d725c6649499d93b87869b56ffce382cccf580-dirty",
    "radius_m": 0.03,
    "verdicts": [
@@ -1669,9 +1669,9 @@
    ]
   },
   {
-   "hand": "george_measured",
-   "result": "outputs/follow_george_measured__hold_george_measured__self__fixed.json",
-   "leader": "data/leaders/hold_george_measured__self.json",
+   "hand": "human1_measured",
+   "result": "outputs/follow_human1_measured__hold_human1_measured__self__fixed.json",
+   "leader": "data/leaders/hold_human1_measured__self.json",
    "leader_commit": "b1d725c6649499d93b87869b56ffce382cccf580-dirty",
    "radius_m": 0.03,
    "verdicts": [
@@ -2064,9 +2064,9 @@
    ]
   },
   {
-   "hand": "george_measured_thumb",
-   "result": "outputs/follow_george_measured_thumb__hold_george_measured_thumb__self__fixed.json",
-   "leader": "data/leaders/hold_george_measured_thumb__self.json",
+   "hand": "human1_measured_thumb",
+   "result": "outputs/follow_human1_measured_thumb__hold_human1_measured_thumb__self__fixed.json",
+   "leader": "data/leaders/hold_human1_measured_thumb__self.json",
    "leader_commit": "b1d725c6649499d93b87869b56ffce382cccf580-dirty",
    "radius_m": 0.03,
    "verdicts": [

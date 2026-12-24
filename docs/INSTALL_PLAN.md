@@ -17,7 +17,8 @@ plan as first written; where it differs, this paragraph wins.
   numpy. It already runs from a clone.
 - The rigid hands need `mujoco` (the `hands` extra) and the hand model files.
   `tools/fetch_hands.py` fetches the Menagerie hands from GitHub. The Linker
-  L20 comes only from a local Wave_manip checkout.
+  L20 comes only from a local checkout of sim_project, our own simulation
+  code, which is not public.
 - The human-finger hands are our own files in `data/hands/`. They need nothing
   extra.
 - The repository is public but has **no licence file**. Without one, nobody
@@ -51,10 +52,10 @@ differs. Swapping one for the other would silently change the L20 results.
 Options for the L20:
 
 - **(a) Keep it optional.** Outsiders get Allegro, Shadow, LEAP and the human
-  hands. The L20 works only for us, through `fetch_hands.py --wave-manip`.
+  hands. The L20 works only for us, through `fetch_hands.py --sim-project`.
   This is what the code does today; the README says so.
 - **(b) Add the public model as a separate hand**, for example `l20_public`,
-  with its own stored results, built by moving Wave_manip's
+  with its own stored results, built by moving sim_project's
   `experiment_log/scripts/w22s0_l20_model.py` (URDF to MJCF, with the joint
   couplings restored). Never a stand-in for the lab hand.
 - **(c) Ask Linker** whether the files that came with our hand may be
@@ -118,7 +119,7 @@ three demos, compared by `tools/compare_outputs.py`, which allows round-off
 of 1e-9; a byte comparison fails on round-off near 1e-16. The stored
 tennis-ball `follow_allegro__*` result does not reproduce with today's code,
 so it is not used as the check.) Tests run with `python -m unittest discover -s tests`; the
-checks that need Wave_manip skip themselves.
+checks that need sim_project skip themselves.
 
 The demos write to fixed names under `outputs/`, so these runs overwrite
 stored files inside the throwaway clone. That is the point of the check; such
@@ -128,7 +129,7 @@ new venv on the laptop, in a scratch clone.
 ## Rulings needed
 
 1. **Licence for the repository.** We recommend Apache-2.0: it matches the
-   Shadow and Linker models, and it covers the code copied in from Wave_manip
+   Shadow and Linker models, and it covers the code copied in from sim_project
    and Gramain_extraction, which are our own work. The records and hand data
    could take CC-BY-4.0 instead if you want citation for data. Without a
    licence the install route is moot.

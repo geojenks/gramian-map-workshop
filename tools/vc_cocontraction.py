@@ -4,7 +4,7 @@ check that the finger holds them.
 
     python tools/vc_cocontraction.py [--column adjusted]  ->  outputs/vc1998_cocontraction_<column>.json
 
-Assumption (George, 23 Oct: "assume co-contraction ... to accommodate the
+Assumption (ours, 23 Oct: "assume co-contraction ... to accommodate the
 stiffness"): each muscle's stiffness is kappa * (its force), kappa in 1/m,
 the short-range stiffness form gamma * F / l0 (gamma about 23 and finger
 fibre lengths l0 of a few cm are commonly quoted, NOT checked here, so

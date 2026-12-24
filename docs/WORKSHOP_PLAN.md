@@ -105,7 +105,7 @@ review found no other work that does this for soft actuators
    Gramian (for example, the reachable tip-motion ellipse from W_c as the
    finger's motion set, in place of the single free direction), or the talk
    says plainly that the Gramian characterises the actuator and the grasp
-   check uses its Tier 0 and 1 summaries. Needs George's ruling.
+   check uses its Tier 0 and 1 summaries. Needs our ruling.
 2. (#2) One figure that shows the range: the records' Gramians side by side, made
    by a script from `data/records/`. Belongs with the M-11 capability map
    work, so check there first.
@@ -139,7 +139,8 @@ hand follow a recorded manipulation, frame by frame?
   `README.md`.
 - The turn: `gramian_workshop/turn.py`, a kinematic duty schedule (its
   docstring declares it is not a controller and nothing is stepped).
-- Leaders: `tools/record_leader.py` records a Wave_manip preset as a leader;
+- Leaders: `tools/record_leader.py` records a preset of sim_project, our own
+  simulation code, which is not public, as a leader;
   `data/leaders/*.json`; `tools/view_leader.py` draws them
   (`outputs/leader_*.html`).
 - Rigid and human hands: `gramian_workshop/hands.py` (`HANDS`: Allegro,
@@ -184,7 +185,7 @@ hand follow a recorded manipulation, frame by frame?
 
 1. (#5) Bridge the two halves: a record-built finger as a `follow.py` finger
    (tip motion from the record's free displacement per input level, force
-   set from its blocked force). Design first, with George, since it decides
+   set from its blocked force). Design first, together, since it decides
    what a soft hand is in this tool.
 2. (#6) Get the W20 step 6 registration signed off, or say in the talk that the
    demo results are draft.

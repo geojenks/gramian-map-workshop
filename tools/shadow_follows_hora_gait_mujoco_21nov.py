@@ -29,12 +29,13 @@ ASSUMED, all fixed before the first run and not tuned afterwards:
   - Allegro base: placed by a rigid fit of the model's link positions to the
     logged link positions. The residual is printed.
   - Allegro fingertip: the recording's hand has a ball fingertip (radius and
-    position read from its URDF, the copy in Wave_manip
+    position read from its URDF, the copy in sim_project, our own simulation
+    code, which is not public; set SIM_PROJECT to a checkout of it:
     experiment_log/models/allegro_internal_hora.urdf). The Menagerie model's
     own fingertip ends about 20 mm short of it, so its fingertip contact is
     switched off and that ball is added to the last link.
   - Allegro drive: the recording's controller, torque = 3 x (command - angle)
-    - 0.1 x speed, at most 0.5 N.m (gains as in Wave_manip w16s2_hora_driver).
+    - 0.1 x speed, at most 0.5 N.m (gains as in sim_project w16s2_hora_driver).
     The model's own joint damping, 0.1, stands for the speed term. The log
     holds torque, not command, so command = angle + (torque + 0.1 x speed)/3;
     where the logged torque sits at 0.5 the true command was further out.
@@ -76,7 +77,7 @@ ASSUMED, all fixed before the first run and not tuned afterwards:
        the hand is simulated. A policy's commands replayed without its
        feedback cannot hold a friction grip in another engine, so the free
        cylinder is kept only as one Allegro row, reported as it is.
-    2. Allegro: its weight is switched off, as in the recording (Wave_manip
+    2. Allegro: its weight is switched off, as in the recording (sim_project
        w16s2_hora_driver.py line 581), and it starts with the logged joint
        speeds.
     3. Shadow: to every command is added what holds the hand's own weight at
@@ -107,16 +108,16 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEN = os.path.join(ROOT, "external", "mujoco_menagerie")
 LOGS = os.path.join(ROOT, "data", "rl_logs")
-CYL_URDF_RADIUS_M, CYL_URDF_HALFLEN_M = 0.04, 0.032   # Wave_manip w16s1_hora_scout.py lines 96-97
+CYL_URDF_RADIUS_M, CYL_URDF_HALFLEN_M = 0.04, 0.032   # sim_project w16s1_hora_scout.py lines 96-97
 T0, DUR = 2.0, 10.0
 RAMP_S = 0.2
 LOST_M, UNSTABLE_MPS = 0.030, 5.0
 FIT_MOMENTS = 30
 MAX_REF_SPEED = 6.0         # rad/s, Shadow joint targets
 CUT_WEIGHT = 10.0
-ALLEGRO_WEIGHTLESS = True   # the recording's hand had gravity off (Wave_manip w16s2_hora_driver.py, line 581)
-HORA_KP, HORA_KD, HORA_TAU_MAX = 3.0, 0.1, 0.5   # Wave_manip w16s2_hora_driver.py
-HORA_URDF = os.path.join(os.path.dirname(ROOT), "ARIA", "Wave_manip", "experiment_log",
+ALLEGRO_WEIGHTLESS = True   # the recording's hand had gravity off (sim_project w16s2_hora_driver.py, line 581)
+HORA_KP, HORA_KD, HORA_TAU_MAX = 3.0, 0.1, 0.5   # sim_project w16s2_hora_driver.py
+HORA_URDF = os.path.join(os.environ.get("SIM_PROJECT", ""), "experiment_log",
                          "models", "allegro_internal_hora.urdf")
 W, H, FPS = 640, 600, 30
 
@@ -135,7 +136,10 @@ ALLEGRO = {"file": "wonik_allegro/right_hand.xml", "root": "palm",
 def hora_pads():
     """Ball fingertips of the recording's hand: (last-link body, centre in that
     link's frame, radius), fingers in the force log's order. Parsed as in
-    Wave_manip w16s1_hora_scout.tip_pad_from_urdf."""
+    sim_project w16s1_hora_scout.tip_pad_from_urdf."""
+    if not os.path.isfile(HORA_URDF):
+        raise SystemExit("set SIM_PROJECT to a checkout of sim_project, our own "
+                         "simulation code, which is not public: " + HORA_URDF)
     urdf = open(HORA_URDF).read()
     out = []
     for body, link in (("ff_distal", "link_3.0"), ("mf_distal", "link_7.0"),

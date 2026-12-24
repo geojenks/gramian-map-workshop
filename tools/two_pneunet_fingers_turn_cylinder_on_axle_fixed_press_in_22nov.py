@@ -80,7 +80,7 @@ PRESS = RC.MAX_CONTACT_MM * 1e-3      # m, ASSUMED, see the header
 
 def setup(args):
     """Everything the earlier axle run sets up, the same way."""
-    W = HM.setup(args.wave_manip, args.gramian_map)
+    W = HM.setup(args.sim_project, args.gramian_map)
     L, R, half, tab, sh, idx, s0 = W["L"], W["R"], W["half"], W["tab"], W["sh"], W["idx"], W["s0"]
     t = L["t"]
     S = {"L": L, "R": R, "half": half, "idx": idx, "s0": s0, "t0": float(t[idx[0]]), "t1": float(t[idx[-1]])}
@@ -201,7 +201,7 @@ def finger_lines(ms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--tag", default="")
     args = ap.parse_args()

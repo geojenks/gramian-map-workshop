@@ -62,7 +62,8 @@ ones and never overwrites them.
 
 Run from the repository root:
     python tools/two_pneunet_fingers_human_like_mounting_contact_anywhere_on_tip_reach_check_21nov.py \
-        --wave-manip <path to Wave_manip> --gramian-map <path to gramian_map>
+        --sim-project <path to sim_project> --gramian-map <path to gramian_map>
+(sim_project is our own simulation code, which is not public.)
 Writes outputs/two_pneunet_fingers_human_like_mounting_contact_anywhere_on_tip_21nov/.
 """
 import argparse
@@ -287,8 +288,8 @@ def line(m):
 _W = {}
 
 
-def setup(wave_manip, gm, iters, out):
-    W = HM.setup(wave_manip, gm)
+def setup(sim_project, gm, iters, out):
+    W = HM.setup(sim_project, gm)
     _W.update(W)
     _W["sets"] = node_sets(W["sh"])
     _W["skin"] = W["sh"]["skin"].reshape(-1, W["sh"]["skin"].shape[2], 3)
@@ -342,7 +343,7 @@ def task(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--wave-manip", required=True)
+    ap.add_argument("--sim-project", required=True)
     ap.add_argument("--gramian-map", required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--contact", choices=("tip", "finger"), default="tip", help="which fit to run; each writes its own report")
@@ -351,7 +352,7 @@ def main():
     args = ap.parse_args()
     out = os.path.join(OUT, "trial") if args.trial else OUT
     iters = 4 if args.trial else ITERS
-    W = setup(args.wave_manip, args.gramian_map, iters, out)
+    W = setup(args.sim_project, args.gramian_map, iters, out)
     sp = W["sets"]["spacing_mm"]
     print("Typical spacing of neighbouring nodes, mm:", {k: round(v, 2) for k, v in sp.items()}, flush=True)
     if args.time_one_cost:
@@ -376,7 +377,7 @@ def main():
             print(CONFIGS[ci][0], "\n" + line(m), flush=True)
         return
     import multiprocessing as mp
-    with mp.Pool(args.workers, initializer=setup, initargs=(args.wave_manip, args.gramian_map, iters, out)) as pool:
+    with mp.Pool(args.workers, initializer=setup, initargs=(args.sim_project, args.gramian_map, iters, out)) as pool:
         for ci, j, m in pool.imap_unordered(task, jobs):
             res[CONFIGS[ci][0]][j] = m
             print(time.strftime("%H:%M"), CONFIGS[ci][0], "\n" + line(m), flush=True)

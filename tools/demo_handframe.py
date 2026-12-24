@@ -5,11 +5,11 @@ frame of the model hand built from the same person's measurements.
 
     python tools/demo_handframe.py \
         --leader data/leaders/tennis_new_cup_take3_derived.json \
-        --keypoints data/hands/measured/george_tennis_new_cup_take3_keypoints.json \
-        --dims data/hands/measured/george_right_2026-10-25.json
+        --keypoints data/hands/measured/human1_tennis_new_cup_take3_keypoints.json \
+        --dims data/hands/measured/human1_right_2026-10-25.json
         ->  data/leaders/tennis_new_cup_take3_handframe.json
             outputs/handframe_tennis_new_cup_take3.json (the fixed placement and assignment)
-            data/hands/measured/george_thumb_from_keypoints.json (thumb base, metacarpal, curl)
+            data/hands/measured/human1_thumb_from_keypoints.json (thumb base, metacarpal, curl)
 
 Per frame: a rigid fit (Kabsch, no scaling) of the observed wrist and
 knuckles (keypoints 0, 5, 9, 13, 17; those triangulated) onto the model's
@@ -19,9 +19,9 @@ frames: base (CMC) position, metacarpal direction (CMC to MCP) and curl
 direction (the thumb tip's offset from the metacarpal's line, square to it),
 medians over the kept frames, in the model frame.
 
-Contacts from the skeleton (26 Oct, after grading George's own poses with
+Contacts from the skeleton (26 Oct, after grading our own poses with
 the test: the source's contact_point, the ball point in the direction of the
-nail-end tip, lay 8-25 mm from where his fingers actually touch): each
+nail-end tip, lay 8-25 mm from where the fingers actually touch): each
 touching digit's contact is the point on the ball nearest its three finger
 segments (MCP-PIP, PIP-DIP, DIP-tip as capsules of its pad radius; the
 thumb's MCP-IP and IP-tip), and the segment says which phalanx touches. The
@@ -58,7 +58,7 @@ def skeleton_contact(S, digit, c, R, pad, pad_point=None):
     distal phalanx); the one whose surface comes nearest the ball's wins.
     (Until 26 Oct a lone proximal segment could win when the joints beyond
     it were untracked, putting the contact on a radial line toward the
-    knuckle; George, moment 430.)"""
+    knuckle; ours, moment 430.)"""
     best = None
     for a_, b_, ph in SEGS[digit]:
         if S[a_] is None or S[b_] is None:
@@ -157,7 +157,7 @@ def main():
             if np.linalg.norm(w) > 1e-6:
                 # pressing with the pad bends the thumb's IP (and MCP) joint
                 # backwards, so the measured bend points to the back of the
-                # thumb: the pad faces the other way (George 26 Oct: "it's the
+                # thumb: the pad faces the other way (ours, 26 Oct: "it's the
                 # pad that touches for the thumb")
                 thumb.append((cmc, y, -w / np.linalg.norm(w)))
         # contacts from the skeleton, and forces re-derived at them
@@ -224,7 +224,7 @@ def main():
     w /= np.linalg.norm(w)
     th = {"source": a.keypoints, "frames": len(thumb), "frame": "model hand frame",
           "cmc_m": cmc.round(5).tolist(), "metacarpal_dir": y.round(4).tolist(), "curl_dir": w.round(4).tolist()}
-    json.dump(th, open(os.path.join(ROOT, "data", "hands", "measured", "george_thumb_from_keypoints.json"), "w", encoding="utf-8"),
+    json.dump(th, open(os.path.join(ROOT, "data", "hands", "measured", "human1_thumb_from_keypoints.json"), "w", encoding="utf-8"),
               indent=1)
     print(f"wrote {p_out}: {len(out)} of {len(L['frames'])} frames kept, palm fit rms median "
           f"{np.median(rms_all) * 1e3:.1f} mm, {refl} mirrored fits rejected")

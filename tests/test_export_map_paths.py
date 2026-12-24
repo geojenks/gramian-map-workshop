@@ -2145,13 +2145,13 @@ class HoldPush(unittest.TestCase):
                               task_cones=self._sidecar(drop, **change))
 
 
-def _wave_manip():
-    """A Wave_manip checkout: WAVE_MANIP if set, else the one beside this
-    repository's projects folder. None where neither is a git repo."""
-    for p in (os.environ.get("WAVE_MANIP"),
-              os.path.join(os.path.dirname(ROOT), "ARIA", "Wave_manip")):
-        if p and os.path.exists(os.path.join(p, ".git")):
-            return p
+def _sim_project():
+    """The checkout of sim_project, our own simulation code, which is not
+    public: the folder SIM_PROJECT names. None where it is not set, or is
+    not a git repo."""
+    p = os.environ.get("SIM_PROJECT")
+    if p and os.path.exists(os.path.join(p, ".git")):
+        return p
     return None
 
 
@@ -2398,13 +2398,13 @@ class Stroke(unittest.TestCase):
         self.assertEqual(c["stroke"]["angle_deg"], 50.0)
 
     def test_source_pin(self):
-        # the stroke is the one in the pinned Wave_manip run command
+        # the stroke is the one in the pinned sim_project run command
         import hashlib
         import shlex
         import subprocess
-        wm = _wave_manip()
+        wm = _sim_project()
         if wm is None:
-            self.skipTest("no Wave_manip checkout (set WAVE_MANIP)")
+            self.skipTest("no sim_project checkout (set SIM_PROJECT)")
         src = self._declared()["source"]
         got = subprocess.run(["git", "-C", wm, "show",
                               f"{src['commit']}:{src['path']}"],

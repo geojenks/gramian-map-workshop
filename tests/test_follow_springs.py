@@ -226,13 +226,13 @@ class Follow(unittest.TestCase):
 @unittest.skipIf(mujoco is None, "mujoco not installed")
 class FollowWithoutSprings(unittest.TestCase):
     def test_hand_without_springs_has_no_new_keys(self):
-        stored = os.path.join(ROOT, "outputs", "follow_george_kp__tennis_new_cup_take3_handframe.json")
+        stored = os.path.join(ROOT, "outputs", "follow_human1_kp__tennis_new_cup_take3_handframe.json")
         leader = os.path.join(ROOT, "data", "leaders", "tennis_new_cup_take3_handframe.json")
         with open(stored) as fh:
             P = json.load(fh)
         with open(leader) as fh:
             L = json.load(fh)
-        r = fo.follow("george_kp", L, n_eval=3, placement=P)
+        r = fo.follow("human1_kp", L, n_eval=3, placement=P)
         self.assertNotIn("joint_springs", r["settings"])
         self.assertNotIn("caveat", r)
         self.assertFalse(any("spring" in x for fr in r["frames"] for x in fr["fingers"]))
