@@ -37,6 +37,9 @@ jobs:
           python demos/passive.py
           python tools/compare_outputs.py outputs/cup_hold.json outputs/cup_turn.json outputs/cup_hold_passive_1mm.json outputs/cup_hold_passive_2mm.json outputs/cup_hold_passive_4mm.json
       - name: Tests
+        # run even when the comparison above fails, so that one failure
+        # does not hide another; the job still fails
+        if: success() || failure()
         run: python -m unittest discover -s tests
 
   hands:

@@ -8,6 +8,12 @@ import sys
 import tempfile
 import unittest
 
+try:
+    import scipy  # noqa: F401
+except ImportError:
+    raise unittest.SkipTest('the map builder needs scipy: '
+                            'pip install -e ".[map]"')
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import export_map_paths as X  # noqa: E402

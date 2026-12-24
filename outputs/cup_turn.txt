@@ -6,6 +6,9 @@ duties: [0.82, 0.5] (first from the banked ring's --duty); [3, 4] fingers made a
 mount aimed_yaw90, duty 0.82: fraction of ticks held (soft fingers | ideal contacts)
                                       1      2      3      4      5      6      7      8   az    off  turn/stroke
 ideal contacts                     0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00
+abboodi2026_ossa5_axial_extend     0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00  0.000 1.0000      0.0 deg
+abboodi2026_ossa5_bending          0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000 [no_force_data no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data no_motion_direction]
 bellows1                           0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00 -0.024 0.8495      0.6 deg
 bellows_seg3                       0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00 -0.043 0.7687      0.3 deg
 bellows_seg5                       0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00 -0.013 0.9656      0.1 deg
@@ -20,6 +23,8 @@ mckibben_v2_40deg                  0.00   0.64   0.47   1.00   1.00   1.00   1.0
 mckibben_v2_55deg                  0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00 -0.069 0.0000      0.0 deg [blocked_force:floor_noise free_expansion:floor_noise]
 mckibben_v2_60deg                  0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00 -0.015 0.0382      0.1 deg
 mckibben_v2_70deg                  0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00  0.003 0.2806      0.0 deg
+mosadegh2014_fPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.049 0.0000     10.0 deg [no_force_data]
+mosadegh2014_sPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.990 0.0000     73.8 deg [no_force_data]
 ossa_axial_extend                  0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00  0.000 1.0000      0.0 deg
 ossa_differential_bend             0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  1.000 0.0000 [no_force_data]
 ossa_vacuum_contract               0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data]
@@ -32,6 +37,9 @@ wall_0.0020m                       0.00   0.64   0.47   1.00   1.00   1.00   1.0
 mount aimed_yaw90, duty 0.5: fraction of ticks held (soft fingers | ideal contacts)
                                       1      2      3      4      5      6      7      8   az    off  turn/stroke
 ideal contacts                     0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+abboodi2026_ossa5_axial_extend     0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
+abboodi2026_ossa5_bending          0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000 [no_force_data no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data no_motion_direction]
 bellows1                           0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.024 0.8495      0.6 deg
 bellows_seg3                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.043 0.7687      0.3 deg
 bellows_seg5                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.013 0.9656      0.1 deg
@@ -46,6 +54,8 @@ mckibben_v2_40deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.0
 mckibben_v2_55deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.069 0.0000      0.0 deg [blocked_force:floor_noise free_expansion:floor_noise]
 mckibben_v2_60deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.015 0.0382      0.1 deg
 mckibben_v2_70deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.003 0.2806      0.0 deg
+mosadegh2014_fPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.049 0.0000     10.0 deg [no_force_data]
+mosadegh2014_sPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.990 0.0000     73.8 deg [no_force_data]
 ossa_axial_extend                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
 ossa_differential_bend             0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  1.000 0.0000 [no_force_data]
 ossa_vacuum_contract               0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data]
@@ -58,6 +68,9 @@ wall_0.0020m                       0.00   0.00   0.00   0.00   0.00   0.00   0.0
 mount palm_yaw90, duty 0.82: fraction of ticks held (soft fingers | ideal contacts)
                                       1      2      3      4      5      6      7      8   az    off  turn/stroke
 ideal contacts                     0.00   0.64   0.47   1.00   1.00   1.00   1.00   1.00
+abboodi2026_ossa5_axial_extend     0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
+abboodi2026_ossa5_bending          0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000 [no_force_data no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data no_motion_direction]
 bellows1                           0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.024 0.9994      0.5 deg
 bellows_seg3                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.041 0.9986      0.2 deg
 bellows_seg5                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.013 0.9999      0.1 deg
@@ -72,6 +85,8 @@ mckibben_v2_40deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.0
 mckibben_v2_55deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.402 0.8550      0.1 deg [blocked_force:floor_noise free_expansion:floor_noise]
 mckibben_v2_60deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.022 0.9995      0.1 deg
 mckibben_v2_70deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.016 0.9998      0.2 deg
+mosadegh2014_fPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.049 0.9977     10.0 deg [no_force_data]
+mosadegh2014_sPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.990 0.1030     73.8 deg [no_force_data]
 ossa_axial_extend                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
 ossa_differential_bend             0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  1.000 0.0000 [no_force_data]
 ossa_vacuum_contract               0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data]
@@ -84,6 +99,9 @@ wall_0.0020m                       0.00   0.00   0.00   0.00   0.00   0.00   0.0
 mount palm_yaw90, duty 0.5: fraction of ticks held (soft fingers | ideal contacts)
                                       1      2      3      4      5      6      7      8   az    off  turn/stroke
 ideal contacts                     0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+abboodi2026_ossa5_axial_extend     0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
+abboodi2026_ossa5_bending          0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000 [no_force_data no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data no_motion_direction]
 bellows1                           0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.024 0.9994      0.5 deg
 bellows_seg3                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.041 0.9986      0.2 deg
 bellows_seg5                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.013 0.9999      0.1 deg
@@ -98,6 +116,8 @@ mckibben_v2_40deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.0
 mckibben_v2_55deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.402 0.8550      0.1 deg [blocked_force:floor_noise free_expansion:floor_noise]
 mckibben_v2_60deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.022 0.9995      0.1 deg
 mckibben_v2_70deg                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.016 0.9998      0.2 deg
+mosadegh2014_fPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.049 0.9977     10.0 deg [no_force_data]
+mosadegh2014_sPN                   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 -0.990 0.1030     73.8 deg [no_force_data]
 ossa_axial_extend                  0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg
 ossa_differential_bend             0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  1.000 0.0000 [no_force_data]
 ossa_vacuum_contract               0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.000 1.0000      0.0 deg [no_force_data]
@@ -108,6 +128,7 @@ wall_0.0015m                       0.00   0.00   0.00   0.00   0.00   0.00   0.0
 wall_0.0020m                       0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00  0.979 0.1482     97.5 deg
 
 input count with the made fingers sticking, aimed yaw 90, duty 0.82:
+  abboodi2026_ossa5_axial_extend: [0, 1]
   bellows1: [0, 1]
   bellows_seg3: [0, 1]
   bellows_seg5: [0, 1]
