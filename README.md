@@ -68,7 +68,7 @@ If PowerShell refuses to run `Activate.ps1`, skip that line and put
 `.venv\Scripts\python.exe -m pip` in place of `pip`) in every command.
 Check `python --version` first: with Python 3.8 or older, `pip install -e .`
 stops with `File "setup.py" or "setup.cfg" not found`.
-The clone downloads about 250 MB.
+The clone downloads between 250 and 300 MB.
 Clone into a short folder such as `C:\work`: some file names here are long,
 and under a folder path of more than about 90 characters git on Windows
 stops with `Filename too long`.
