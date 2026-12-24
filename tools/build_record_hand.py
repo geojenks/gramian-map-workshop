@@ -149,11 +149,20 @@ def _joint(name, kind, ff, j):
             f'stiffness="{_f(ff["K"][j])}" springref="0"/>')
 
 
+def _rel(path):
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        # Windows: a hand file on another drive has no path relative to
+        # the clone, so it is named by its file name alone
+        return os.path.basename(path)
+
+
 def build(hand_file):
     with open(hand_file, encoding="utf-8") as fh:
         hf = json.load(fh)
     out_dir = os.path.dirname(os.path.abspath(hand_file))
-    report = {"hand": hf["name"], "hand_file": os.path.relpath(hand_file, ROOT),
+    report = {"hand": hf["name"], "hand_file": _rel(hand_file),
               "fingers": []}
     bodies, tendons, motors, fitted = [], [], [], []
     for spec in hf["fingers"]:
@@ -200,7 +209,7 @@ def build(hand_file):
     xml_path = os.path.join(out_dir, "hand.xml")
     with open(xml_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(xml)
-    report["model"] = os.path.relpath(xml_path, ROOT)
+    report["model"] = _rel(xml_path)
     report["round_trip"] = round_trip(xml_path, fitted)
     report["status"] = "built"
     _write(out_dir, "fit_report.json", report)

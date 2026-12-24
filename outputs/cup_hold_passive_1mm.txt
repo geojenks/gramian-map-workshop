@@ -5,6 +5,9 @@ letters: ✓ met, k deflection, s strength, e cone_edge, f friction, d direction
 
 mount aimed_yaw0
                                   1  2  3  4  5  6  7  8
+abboodi2026_ossa5_axial_extend    d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
+abboodi2026_ossa5_bending         –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac  –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
 bellows1                          d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 bellows_seg3                      d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
 bellows_seg5                      d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
@@ -19,6 +22,8 @@ mckibben_v2_40deg                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 mckibben_v2_55deg                 d  s  s  s  s  s  s  s  [no stiffness; blocked_force:floor_noise; free_expansion:floor_noise]
 mckibben_v2_60deg                 d  s  s  s  s  s  ✓  ✓  [no stiffness]
 mckibben_v2_70deg                 d  s  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
+mosadegh2014_fPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
+mosadegh2014_sPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_axial_extend                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
 ossa_differential_bend            –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_vacuum_contract              –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
@@ -30,6 +35,9 @@ wall_0.0020m                      d  s  s  ✓  ✓  ✓  ✓  ✓
 
 mount aimed_yaw90
                                   1  2  3  4  5  6  7  8
+abboodi2026_ossa5_axial_extend    d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
+abboodi2026_ossa5_bending         –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac  –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
 bellows1                          d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 bellows_seg3                      d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
 bellows_seg5                      d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
@@ -44,6 +52,8 @@ mckibben_v2_40deg                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 mckibben_v2_55deg                 d  s  s  s  s  s  s  s  [no stiffness; blocked_force:floor_noise; free_expansion:floor_noise]
 mckibben_v2_60deg                 d  s  s  s  s  s  ✓  ✓  [no stiffness]
 mckibben_v2_70deg                 d  s  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
+mosadegh2014_fPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
+mosadegh2014_sPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_axial_extend                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓  [no stiffness]
 ossa_differential_bend            –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_vacuum_contract              –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
@@ -55,6 +65,9 @@ wall_0.0020m                      d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 
 mount palm_yaw0
                                   1  2  3  4  5  6  7  8
+abboodi2026_ossa5_axial_extend    d  e  f  e  e  e  f  e  [no stiffness]
+abboodi2026_ossa5_bending         –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac  –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
 bellows1                          d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 bellows_seg3                      d  e  f  e  e  e  f  e  [no stiffness]
 bellows_seg5                      d  e  f  e  e  e  f  e  [no stiffness]
@@ -69,6 +82,8 @@ mckibben_v2_40deg                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 mckibben_v2_55deg                 d  s  s  s  s  s  s  s  [no stiffness; blocked_force:floor_noise; free_expansion:floor_noise]
 mckibben_v2_60deg                 d  s  e  s  s  s  e  s  [no stiffness]
 mckibben_v2_70deg                 d  e  f  e  e  e  e  e  [no stiffness]
+mosadegh2014_fPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
+mosadegh2014_sPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_axial_extend                 d  e  f  e  e  e  f  e  [no stiffness]
 ossa_differential_bend            –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_vacuum_contract              –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
@@ -80,6 +95,9 @@ wall_0.0020m                      d  s  ✓  ✓  ✓  ✓  ✓  ✓
 
 mount palm_yaw90
                                   1  2  3  4  5  6  7  8
+abboodi2026_ossa5_axial_extend    d  e  f  e  e  e  f  e  [no stiffness]
+abboodi2026_ossa5_bending         –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
+abboodi2026_ossa5_vacuum_contrac  –  –  –  –  –  –  –  –  [no stiffness; no_force_data; no_motion_direction]
 bellows1                          d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 bellows_seg3                      d  d  d  d  d  d  d  d  [no stiffness]
 bellows_seg5                      d  d  d  d  d  d  d  d  [no stiffness]
@@ -94,6 +112,8 @@ mckibben_v2_40deg                 d  ✓  ✓  ✓  ✓  ✓  ✓  ✓
 mckibben_v2_55deg                 d  d  d  d  d  d  d  d  [no stiffness; blocked_force:floor_noise; free_expansion:floor_noise]
 mckibben_v2_60deg                 d  d  d  d  d  d  d  d  [no stiffness]
 mckibben_v2_70deg                 d  d  d  d  d  d  d  d  [no stiffness]
+mosadegh2014_fPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
+mosadegh2014_sPN                  –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_axial_extend                 d  e  f  e  e  e  f  e  [no stiffness]
 ossa_differential_bend            –  –  –  –  –  –  –  –  [no stiffness; no_force_data]
 ossa_vacuum_contract              –  –  –  –  –  –  –  –  [no stiffness; no_force_data]

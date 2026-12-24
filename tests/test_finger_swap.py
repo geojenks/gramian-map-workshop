@@ -12,6 +12,7 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 import sys
 import time
 import unittest
@@ -74,6 +75,13 @@ class TestFingerSwap(unittest.TestCase):
 class TestFingerSwapSlide(unittest.TestCase):
 
     def test_slide_writes_new_files_only(self):
+        try:
+            import matplotlib  # noqa: F401
+        except ImportError:
+            self.skipTest('the picture needs matplotlib: '
+                          'pip install -e ".[figures]"')
+        if shutil.which("ffmpeg") is None:
+            self.skipTest("the film needs ffmpeg on the PATH")
         originals = [os.path.join(fs.OUT_DIR, f"finger_swap.{ext}")
                      for ext in ("png", "mp4", "txt", "json")]
         if not os.path.exists(originals[0]):
