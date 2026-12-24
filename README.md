@@ -68,7 +68,7 @@ If PowerShell refuses to run `Activate.ps1`, skip that line and put
 `.venv\Scripts\python.exe -m pip` in place of `pip`) in every command.
 Check `python --version` first: with Python 3.8 or older, `pip install -e .`
 stops with `File "setup.py" or "setup.cfg" not found`.
-The clone downloads about 80 MB.
+The clone downloads about 250 MB.
 Clone into a short folder such as `C:\work`: some file names here are long,
 and under a folder path of more than about 90 characters git on Windows
 stops with `Filename too long`.
@@ -111,8 +111,9 @@ may differ from ours by round-off only. Then run the tests:
 python -m unittest discover -s tests
 ```
 
-Without the hands, the hand tests skip themselves; so do the source checks
-that need a private repository of ours.
+Without MuJoCo, the hand tests skip themselves; so do the source checks
+that need a private repository of ours. With MuJoCo installed, fetch the hand
+models as well: two of the hand tests stop with an error without them.
 
 **Hands available.** Allegro, Shadow and LEAP come from MuJoCo Menagerie
 (BSD, Apache-2.0 and MIT, each licence kept with its model). `l20_public` is
@@ -124,7 +125,10 @@ results do not apply to `l20_public`. The human-finger hands are in
 `data/hands/` and need nothing extra.
 
 Every step above is run on clean Linux and Windows machines by
-`.github/workflows/install-check.yml` on each push.
+`.github/workflows/install-check.yml` on each push. The demos reproduce the
+stored results on both. The check as a whole is still marked as failed: some
+tests of the robot hands fail on both systems, and on Linux one stored number
+differs in its last digit.
 
 ## Quick start (about two minutes)
 
@@ -190,7 +194,7 @@ A datasheet-level (Tier 0) record needs only `scalars`: stroke, motion
 direction, polarity and blocked force. Richer records (blocked force vectors
 per input level) are read automatically.
 
-## The two demos
+## The three demos
 
 **Demo 1, cup_hold.** N fingers (N = 1 to 8) on the ring where the Allegro's
 pads held a ball in an earlier simulation of ours (ball 32.9 mm, 0.05 kg, μ = 1, contacts
@@ -206,7 +210,7 @@ can drive the turn only if its tip moves along the azimuth.
 **Demo 3, passive.** Demos 1 and 2 again, but each finger can also resist as a
 spring (its record's tip stiffness) within a deflection budget of 2 mm, the
 depth the Allegro's pads pressed into the ball (1 and 4 mm as sensitivity).
-Only 9 of the 22 records carry stiffness data; the rest are unchanged.
+Only 9 of the 27 records carry stiffness data; the rest are unchanged.
 
 ## How to read a result: the reason ladder
 
@@ -255,7 +259,8 @@ awaiting sign-off.
   but not turn.
 - **Counting passive stiffness removes the push-only model's brittleness.**
   Palm-mounted pneu-nets, which failed on a tiny out-of-plane part of their
-  push, now hold from N = 2. Contracting McKibbens on a palm hold too: their
+  push, now hold from N = 2, 3 or 4, depending on the wall thickness and the
+  mount (2 mm budget). Contracting McKibbens on a palm hold too: their
   stiff axial spring props the ball up while the active part pulls. The cable
   finger still fails, because its record has no out-of-plane stiffness. The
   turn results are unchanged: four fingers at duty 0.82, nothing at 0.5.
